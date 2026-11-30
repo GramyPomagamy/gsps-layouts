@@ -201,7 +201,11 @@ function switchToIntermission() {
   }, config.stingerActionDelay);
 }
 
-function switchFromHostScreen() {
+function switchFromHostScreen(checkScene = true) {
+  if (checkScene && obsDataReplicant.value?.scene !== config.scenes!.hosterka) {
+    return;
+  }
+
   setScene(config.scenes!.intermission);
   resetHosting();
   resetVideos();
@@ -628,7 +632,7 @@ obs.on('MediaInputPlaybackEnded', (data) => {
     if (!playLongVideoReplicant.value && videoType === 'sponsors' && playShortVideo('charity')) {
       return;
     }
-    switchFromHostScreen();
+    switchFromHostScreen(false);
   }
 });
 
@@ -660,7 +664,7 @@ activeRunReplicant.on('change', () => {
 });
 
 nodecg.listenFor('switchToIntermission', switchToIntermission);
-nodecg.listenFor('switchFromHostScreen', switchFromHostScreen);
+nodecg.listenFor('switchFromHostScreen', () => switchFromHostScreen(true));
 nodecg.listenFor('playIntermissionVideo', (playLongVideo) => {
   playIntermissionVideo(playLongVideo);
 });
