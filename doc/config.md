@@ -1,7 +1,7 @@
 # configschema.json description
 Required\* values are marked with an asterisk.
 
-Some premade `gsps-layouts.json` files can be found in VaultWarden.
+Some premade `gsps-layouts.json` files can be found in VaultWarden. The file is meant to be placed in `cfg/` folder.
 
 - **donationSocket**\* - description placeholder
 	- **enabled**\*

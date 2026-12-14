@@ -18,6 +18,8 @@
 Po wyżej wymienionych krokach serwer layoutów powinien się uruchomić po wykonaniu polecenia `npm run start`. Jeżeli chcesz w trakcie runtime'u automatycznie wykrywać i stosować zmiany w plikach, musisz w osobnym terminalu równolegle wykonać polecenie `npm run watch`.
 ## Troubleshooting instalacji
 - Warto się upewnić, że używamy właściwej wersji node.js (`node -v`), parę razy się na to nadziałem. Dotyczy to zarówno instalacji, jak i wykonywania.
+## Obsługa muzyki
+Grafiki mogą sterować odtwarzaczem [foobar2000](https://www.foobar2000.org/) przy użyciu wtyczki [beefweb](https://github.com/hyperblast/beefweb). Ustaw foobara tak jak chcesz, upewnij się, że odpowiedni adres jest podany w konfiguracji, i wtedy grafiki automatycznie wyciszą/odciszą muzykę w odpowiednim momencie. Muzyka będzie słyszalna tylko, jeśli nazwa obecnej sceny w OBSie kończy się znacznikiem ustawionym w konfiguracji (`musicKeyword`, np. jeżeli ustawienie to `[M]`, nazwa sceny musi być na przykład `Przerwa [M]`).
 # Installation of GSPS layouts
 1. Install [node.js](https://nodejs.org/en/download) (in version v22 LTS) and [git](https://git-scm.com/install/) if you don't have them yet.
 2. Clone the repository with its submodules:
@@ -38,3 +40,5 @@ Po wyżej wymienionych krokach serwer layoutów powinien się uruchomić po wyko
 After the aforementioned steps the layout server should launch after executing the command `npm run start`. If you want to automatically detect and apply changes in files during runtime, you need to run the command `npm run watch` in parallel, in a separate terminal.
 ## Installation troubleshooting
 - It's worth checking if we use the correct version of node.js (`node -v`), I got caught into that a couple of times. This applies to both installation and usage.
+## Usage of music player
+This bundle can interface with [foobar2000](https://www.foobar2000.org/) using the [beefweb](https://github.com/hyperblast/beefweb) plugin. Set up foobar2000 however you want it to play music, make sure the correct address is set in the configuration file, and this bundle will automatically mute/unmute music when needed. It will only play if the scene name ends in whatever keyword is specified in the configuration (`musicKeyword`, for example if it's set to `[M]`, an example scene name would be `Break [M]`).
