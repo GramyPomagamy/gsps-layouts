@@ -726,7 +726,7 @@ const Donations = () => {
           color: 'white',
           marginTop: '10px',
         }}>
-        DONACJE DO PRZECZYTANIA
+        DONACJE DO PRZECZYTANIA {donationsToRead.length > 0 ? `(${donationsToRead.length})` : ''}
       </h3>
       <div id="refreshCountdown" style={{ textAlign: 'center' }}>
         {updating ? (
@@ -778,9 +778,6 @@ const Donations = () => {
         <div style={{ padding: 5 }}>
           Bidy do zaakceptowania: <b>{bidsToAccept}</b>
         </div>
-      </div>
-      <div style={{ padding: 5 }}>
-        Donacje oczekujące na przeczytanie: <b>{donationsToRead.length}</b>
       </div>
       <Divider />
 
