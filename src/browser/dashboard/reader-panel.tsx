@@ -726,7 +726,7 @@ const Donations = () => {
           color: 'white',
           marginTop: '10px',
         }}>
-        DONACJE DO PRZECZYTANIA
+        DONACJE DO PRZECZYTANIA {donationsToRead.length > 0 ? `(${donationsToRead.length})` : ''}
       </h3>
       <div id="refreshCountdown" style={{ textAlign: 'center' }}>
         {updating ? (
