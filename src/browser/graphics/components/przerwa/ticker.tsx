@@ -280,7 +280,7 @@ const Bids = ({ onEnd }: { onEnd: () => void }) => {
           return (
             <BidContainer
               key={bid.id}
-              ref={(el) => {
+              ref={(el: HTMLDivElement | null) => {
                 bidsRef.current[index] = el!;
               }}
               id={`bid-${bid.id}`}>

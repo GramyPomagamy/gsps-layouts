@@ -5,6 +5,7 @@ import Timer from './components/timer';
 import { useReplicant } from '@nodecg/react-hooks';
 import { DonationsToRead, Reader } from 'src/types/generated';
 import { klona as clone } from 'klona/json';
+import type { MouseEvent } from 'react';
 
 const Container = styled.div`
   text-align: center;
@@ -26,9 +27,15 @@ const DonationsContainer = styled.div`
 `;
 
 const App = () => {
-  const [readerAlert = false] = useReplicant<boolean, boolean>('readerAlert', { defaultValue: false });
-  const [donationsToRead = []] = useReplicant<DonationsToRead, DonationsToRead>('donationsToRead', { defaultValue: [] });
-  const [reader] = useReplicant<Reader | undefined, Reader | undefined>('reader', { defaultValue: undefined });
+  const [readerAlert = false] = useReplicant<boolean, boolean>('readerAlert', {
+    defaultValue: false,
+  });
+  const [donationsToRead = []] = useReplicant<DonationsToRead, DonationsToRead>('donationsToRead', {
+    defaultValue: [],
+  });
+  const [reader] = useReplicant<Reader | undefined, Reader | undefined>('reader', {
+    defaultValue: undefined,
+  });
 
   const topDonationAmount = () => {
     if (donationsToRead.length) {
@@ -52,7 +59,7 @@ const App = () => {
   return (
     <ThemeProvider>
       <Container
-        onClick={(event) => {
+        onClick={(event: MouseEvent<HTMLDivElement>) => {
           event.currentTarget.requestFullscreen();
         }}
         style={{ backgroundColor: backgroundColor() }}>
