@@ -34,9 +34,6 @@ export interface Configschema {
 	};
 	highlighter: {
 		enabled: boolean;
-		spreadsheetId?: string;
-		service_email?: string;
-		private_key?: string;
 		remote?: {
 			enabled: boolean;
 			url?: string;
