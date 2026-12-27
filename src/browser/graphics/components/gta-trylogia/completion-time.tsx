@@ -1,6 +1,6 @@
 import { GtaSplits as SplitsType } from 'src/types/generated';
 import styled from 'styled-components';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 
 const Splits = styled.div`
   display: flex;
@@ -20,7 +20,7 @@ const Split = styled.span`
 `;
 
 export const CompletionTime = () => {
-  const [splits] = useReplicant<SplitsType>('gtaSplits', []);
+  const [splits = []] = useReplicant<SplitsType, SplitsType>('gtaSplits', { defaultValue: [] });
 
   return (
     <Splits>

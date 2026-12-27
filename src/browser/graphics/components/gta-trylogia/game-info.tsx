@@ -1,6 +1,6 @@
 import { GtaCurrentSplit } from 'src/types/generated';
 import styled from 'styled-components';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 
 const Game = styled.div`
   display: flex;
@@ -11,8 +11,8 @@ const Game = styled.div`
 `;
 
 export const GameInfo = () => {
-  const [currentSplit] = useReplicant<GtaCurrentSplit>('gtaCurrentSplit', 'GTA III');
-  const [gameCompletion] = useReplicant<string>('gtaCompletion', '');
+  const [currentSplit = 'GTA III'] = useReplicant<GtaCurrentSplit, GtaCurrentSplit>('gtaCurrentSplit', { defaultValue: 'GTA III' });
+  const [gameCompletion = ''] = useReplicant<string, string>('gtaCompletion', { defaultValue: '' });
 
   return (
     <div>

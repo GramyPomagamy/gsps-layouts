@@ -26,7 +26,7 @@
     "build": "run-s clean build:*",
     "build:browser": "vite build",
     "build:extension": "tsc -b tsconfig.extension.json",
-    "clean": "trash node_modules/.cache && trash shared/dist && trash dashboard && trash graphics && trash extension && trash utils",
+    "clean": "del-cli node_modules/.cache shared/dist dashboard graphics extension utils",
     "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "prettify": "prettier --write src/browser src/extension src/utils",
     "prebuild": "npm run clean",
@@ -43,6 +43,7 @@
     "@fontsource/roboto": "^5.0.3",
     "@mui/icons-material": "^5.11.16",
     "@mui/material": "^5.13.4",
+    "@nodecg/react-hooks": "^1.0.3",
     "@vitejs/plugin-react": "^4.0.0",
     "auto-text-size": "github:hoXyy/auto-text-size",
     "bluebird": "^3.7.2",
@@ -57,7 +58,7 @@
     "milliseconds": "^1.0.3",
     "moment": "^2.29.4",
     "needle": "^3.2.0",
-    "nodecg": "^2.6.0",
+    "nodecg": "^2.8.2",
     "numeral": "^2.0.6",
     "obs-websocket-js": "^5.0.3",
     "osc-js": "^2.4.1",
@@ -71,11 +72,10 @@
     "socket.io-client": "^4.6.2",
     "styled-components": "6.0.0-rc.3",
     "svg.js": "^2.7.1",
-    "use-nodecg": "0.4.1-2",
     "ws": "^8.19.0"
   },
   "devDependencies": {
-    "@nodecg/types": "^2.1.8",
+    "@nodecg/types": "^2.8.2",
     "@types/bluebird": "^3.5.38",
     "@types/deep-equal": "^1.0.1",
     "@types/humanize-duration": "^3.27.1",
@@ -95,16 +95,14 @@
     "del": "^7.0.0",
     "del-cli": "^5.0.0",
     "eslint": "^8.38.0",
-    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-hooks": "^4.6.2",
     "eslint-plugin-react-refresh": "^0.3.4",
     "get-port": "^7.0.0",
     "globby": "^13.1.4",
     "lint-staged": "^16.4.0",
-    "nodecg-cli": "^8.6.6",
     "npm-run-all": "^4.1.5",
     "prettier": "^2.8.8",
     "rollup": "^3.25.1",
-    "trash-cli": "^5.0.0",
     "typescript": "^5.0.2",
     "vite": "^4.3.9",
     "vite-plugin-checker": "^0.6.0"
@@ -116,7 +114,7 @@
     ]
   },
   "nodecg": {
-    "compatibleRange": "^1.8.1 || ^2.0.0",
+    "compatibleRange": "^2.8.0",
     "bundleDependencies": {
       "nodecg-speedcontrol": "^2.5.0"
     },
@@ -168,7 +166,7 @@
       }
     ],
     "dashboardPanels": [
-{
+      {
         "file": "gta-player.html",
         "name": "player",
         "title": "Wybór gracza",

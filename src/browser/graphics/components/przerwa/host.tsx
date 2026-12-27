@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { useRef } from 'react';
 import type { Reader } from 'src/types/generated';
 import { IconContext } from 'react-icons';
@@ -29,7 +29,7 @@ const HostNick = styled.div`
 `;
 
 const Host = () => {
-  const [reader] = useReplicant<Reader | undefined>('reader', undefined);
+  const [reader] = useReplicant<Reader | undefined, Reader | undefined>('reader', { defaultValue: undefined });
   const readerRef = useRef(null);
 
   return (

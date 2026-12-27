@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import RunInfo from './components/run-info';
 import MediaBoxElement from './components/media-box';
 import Nameplate from './components/nameplate';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { RunDataActiveRun } from 'speedcontrol/src/types/schemas';
 import ThemeProvider from './components/theme-provider';
 import DonationBar from './components/donation-bar';
@@ -84,9 +84,7 @@ const Player3 = styled.div`
 `;
 
 export const App = () => {
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined>('runDataActiveRun', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
 
   return (
     <ThemeProvider>

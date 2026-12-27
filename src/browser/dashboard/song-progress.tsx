@@ -1,4 +1,4 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { render } from '../render';
 import type { SongProgress } from 'src/types/generated';
@@ -11,7 +11,7 @@ function formatSeconds(inputSeconds: number): string {
 }
 
 const App = () => {
-  const [songProgress] = useReplicant<SongProgress>('songProgress', { duration: 0, position: 0 });
+  const [songProgress = { duration: 0, position: 0 }] = useReplicant<SongProgress, SongProgress>('songProgress', { defaultValue: { duration: 0, position: 0 } });
 
   return (
     <DashboardThemeProvider>

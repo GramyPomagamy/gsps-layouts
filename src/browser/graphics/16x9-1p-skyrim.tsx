@@ -8,7 +8,7 @@ import MediaBox from './components/media-box';
 import Nameplate from './components/nameplate';
 import Reader from './components/reader';
 import Commentators from './components/commentators';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { RunDataActiveRun } from 'speedcontrol/src/types/schemas';
 import { Fragment } from 'react';
 import ThemeProvider from './components/theme-provider';
@@ -81,11 +81,9 @@ const Donations = styled.div`
 `;
 
 export const App = () => {
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined>('runDataActiveRun', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
-  const [showDonationBar] = useReplicant<boolean>('showDonationBar', true);
-  const [genericReplicant] = useReplicant<GenericReplicant>('genericReplicant', {});
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [showDonationBar = true] = useReplicant<boolean, boolean>('showDonationBar', { defaultValue: true });
+  const [genericReplicant = {}] = useReplicant<GenericReplicant, GenericReplicant>('genericReplicant', { defaultValue: {} });
 
   return (
     <ThemeProvider>

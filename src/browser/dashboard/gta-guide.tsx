@@ -1,10 +1,10 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from '@mui/material';
 import { render } from '../render';
 
 const App = () => {
-  const [currentGuide, setCurrentGuide] = useReplicant<string>('gtaCurrentGuide', 'hoXyy');
+  const [currentGuide = 'hoXyy', setCurrentGuide] = useReplicant<string, string>('gtaCurrentGuide', { defaultValue: 'hoXyy' });
   const guides = nodecg.bundleConfig.gtaTrilogy?.players;
 
   const handlePlayerChange = (event: React.ChangeEvent<HTMLInputElement>) => {

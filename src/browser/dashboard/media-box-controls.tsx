@@ -11,7 +11,7 @@ import {
   TextField,
   Button,
 } from '@mui/material';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { Asset, LogoCycle } from 'src/types/custom';
 import { useEffect, useState } from 'react';
 
@@ -26,10 +26,10 @@ export const App = () => {
 };
 
 const AssetTimeouts = () => {
-  const [mediaBoxAssets] = useReplicant<Asset[]>('assets:media-box', []);
-  const [mediaBoxBreakAssets] = useReplicant<Asset[]>('assets:media-box-break', []);
-  const [logoCycles, setLogoCycles] = useReplicant<LogoCycle[]>('logoCycles', []);
-  const [logoCyclesBreak, setLogoCyclesBreak] = useReplicant<LogoCycle[]>('logoCyclesBreak', []);
+  const [mediaBoxAssets = []] = useReplicant<Asset[], Asset[]>('assets:media-box', { defaultValue: [] });
+  const [mediaBoxBreakAssets = []] = useReplicant<Asset[], Asset[]>('assets:media-box-break', { defaultValue: [] });
+  const [logoCycles = [], setLogoCycles] = useReplicant<LogoCycle[], LogoCycle[]>('logoCycles', { defaultValue: [] });
+  const [logoCyclesBreak = [], setLogoCyclesBreak] = useReplicant<LogoCycle[], LogoCycle[]>('logoCyclesBreak', { defaultValue: [] });
   const [localLogoCycles, setLocalLogoCycles] = useState<LogoCycle[]>([]);
   const [localLogoCyclesBreak, setLocalLogoCyclesBreak] = useState<LogoCycle[]>([]);
   const [currentTab, setCurrentTab] = useState(0);

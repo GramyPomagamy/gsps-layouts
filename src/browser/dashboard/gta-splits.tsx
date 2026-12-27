@@ -1,4 +1,4 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { GtaCurrentSplit, GtaSplits, GtaTimer } from '../../types/generated';
 import {
@@ -16,9 +16,9 @@ import {
 import { render } from '../render';
 
 const App = () => {
-  const [splits] = useReplicant<GtaSplits>('gtaSplits', []);
-  const [timer] = useReplicant<GtaTimer | undefined>('gtaTimer', undefined);
-  const [currentSplit] = useReplicant<GtaCurrentSplit>('gtaCurrentSplit', 'GTA III');
+  const [splits = []] = useReplicant<GtaSplits, GtaSplits>('gtaSplits', { defaultValue: [] });
+  const [timer] = useReplicant<GtaTimer | undefined, GtaTimer | undefined>('gtaTimer', { defaultValue: undefined });
+  const [currentSplit = 'GTA III'] = useReplicant<GtaCurrentSplit, GtaCurrentSplit>('gtaCurrentSplit', { defaultValue: 'GTA III' });
 
   return (
     <DashboardThemeProvider>

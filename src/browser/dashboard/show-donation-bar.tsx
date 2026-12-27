@@ -1,10 +1,10 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { Checkbox, FormControlLabel, FormGroup } from '@mui/material';
 import { render } from '../render';
 
 const App = () => {
-  const [showDonationBar, setShowDonationBar] = useReplicant<boolean>('showDonationBar', true);
+  const [showDonationBar = true, setShowDonationBar] = useReplicant<boolean, boolean>('showDonationBar', { defaultValue: true });
 
   return (
     <DashboardThemeProvider>

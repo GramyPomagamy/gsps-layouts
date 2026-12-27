@@ -1,11 +1,11 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { render } from '../render';
 import { Button, FormControlLabel, FormGroup, Grid, Switch, Typography } from '@mui/material';
 import { SecondaryTimer } from 'src/types/generated';
 
 export const App = () => {
-  const [timer, setTimer] = useReplicant<SecondaryTimer | undefined>('secondaryTimer', undefined);
+  const [timer, setTimer] = useReplicant<SecondaryTimer | undefined, SecondaryTimer | undefined>('secondaryTimer', { defaultValue: undefined });
 
   return (
     <DashboardThemeProvider>

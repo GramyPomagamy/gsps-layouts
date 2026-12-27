@@ -1,12 +1,12 @@
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { Button, Grid, Stack, TextField } from '@mui/material';
 import { useEffect, useState } from 'react';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { render } from '../render';
 
 const App = () => {
-  const [splitsTimer, setSplitsTimer] = useReplicant<number>('gtaSplitsTimer', 0);
-  const [mediaTimer, setMediaTimer] = useReplicant<number>('gtaMediaTimer', 0);
+  const [splitsTimer = 0, setSplitsTimer] = useReplicant<number, number>('gtaSplitsTimer', { defaultValue: 0 });
+  const [mediaTimer = 0, setMediaTimer] = useReplicant<number, number>('gtaMediaTimer', { defaultValue: 0 });
   const [localSplitsTimer, setLocalSplitsTimer] = useState<number>(20);
   const [localMediaTimer, setLocalMediaTimer] = useState<number>(5);
 

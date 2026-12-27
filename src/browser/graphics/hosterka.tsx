@@ -1,7 +1,7 @@
 import ThemeProvider from './components/theme-provider';
 import { render } from '../render';
 import styled from 'styled-components';
-import { useListenFor, useReplicant } from 'use-nodecg';
+import { useListenFor, useReplicant } from '@nodecg/react-hooks';
 import { Hosterka as HosterkaType } from 'src/types/generated';
 import { Bid, Host as HostType, Prize } from 'src/types/custom';
 import { useRef, useState } from 'react';
@@ -63,7 +63,7 @@ const BidPanelContainer = styled.div`
 `;
 
 const BidPanel = () => {
-  const [currentBid] = useReplicant<Bid | null>('currentlyShownBid', null);
+  const [currentBid = null] = useReplicant<Bid | null, Bid | null>('currentlyShownBid', { defaultValue: null });
   const bidRef = useRef(null);
 
   return (
@@ -174,7 +174,7 @@ const PrizePanelContainer = styled.div`
 `;
 
 const PrizePanel = () => {
-  const [currentPrize] = useReplicant<Prize | null>('currentlyShownPrize', null);
+  const [currentPrize = null] = useReplicant<Prize | null, Prize | null>('currentlyShownPrize', { defaultValue: null });
   const prizeRef = useRef(null);
 
   return (
@@ -239,10 +239,10 @@ const PanelContainer = styled.div`
 `;
 
 const Hosterka = () => {
-  const [hosterka] = useReplicant<HosterkaType | undefined>('hosterka', undefined);
+  const [hosterka] = useReplicant<HosterkaType | undefined, HosterkaType | undefined>('hosterka', { defaultValue: undefined });
   const [showNames, setShowNames] = useState(false);
-  const [showBidsPanel] = useReplicant<boolean>('showBidsPanel', false);
-  const [showPrizePanel] = useReplicant<boolean>('showPrizePanel', false);
+  const [showBidsPanel = false] = useReplicant<boolean, boolean>('showBidsPanel', { defaultValue: false });
+  const [showPrizePanel = false] = useReplicant<boolean, boolean>('showPrizePanel', { defaultValue: false });
   const namesRef = useRef(null);
 
   useListenFor('showNames', () => {

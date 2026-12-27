@@ -1,6 +1,6 @@
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { render } from '../render';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { useEffect, useState } from 'react';
 import { Commentators } from '../../types/generated';
 import {
@@ -23,10 +23,7 @@ import { channels } from '../channels';
 import DeleteIcon from '@mui/icons-material/Delete';
 
 export const App = () => {
-  const [liveCommentatorList, setLiveCommentatorList] = useReplicant<Commentators>(
-    'commentators',
-    []
-  );
+  const [liveCommentatorList = [], setLiveCommentatorList] = useReplicant<Commentators, Commentators>('commentators', { defaultValue: [] });
   const [localCommentatorList, setLocalCommentatorList] = useState<Commentators>([]);
 
   useEffect(() => {

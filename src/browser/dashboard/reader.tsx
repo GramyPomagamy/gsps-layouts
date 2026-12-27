@@ -1,6 +1,6 @@
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { render } from '../render';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import {
   Button,
   FormControl,
@@ -19,7 +19,7 @@ import { pronouns as pronounsMap } from '../pronouns';
 import { Reader } from 'src/types/generated';
 
 export const App = () => {
-  const [reader, setReader] = useReplicant<Reader | undefined>('reader', undefined);
+  const [reader, setReader] = useReplicant<Reader | undefined, Reader | undefined>('reader', { defaultValue: undefined });
   const [readerName, setReaderName] = useState('');
   const [readerPronouns, setReaderPronouns] = useState<Pronouns>('');
 

@@ -1,5 +1,5 @@
 import styled, { keyframes } from 'styled-components';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { useRef } from 'react';
 import type { Song } from 'src/types/generated';
 import { IconContext } from 'react-icons';
@@ -52,7 +52,7 @@ const SongName = styled.div`
 `;
 
 const Song = ({ top = 50, left = 0 }) => {
-  const [song] = useReplicant<Song>('song', '');
+  const [song = ''] = useReplicant<Song, Song>('song', { defaultValue: '' });
   const songRef = useRef(null);
 
   return (

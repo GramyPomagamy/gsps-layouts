@@ -1,4 +1,4 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import styled from 'styled-components';
 import { AutoTextSize } from 'auto-text-size';
 import { RunDataActiveRun } from 'speedcontrol/src/types/schemas';
@@ -28,9 +28,7 @@ const RunInfo = ({
   fontSize: number;
   hideSecondaryGameInfo?: boolean;
 }) => {
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined>('runDataActiveRun', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
   let runInfo: String[] = [];
   if (activeRun?.category) runInfo.push(activeRun.category);
   if (activeRun?.system) runInfo.push(activeRun.system);

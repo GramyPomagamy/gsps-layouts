@@ -1,10 +1,10 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from '@mui/material';
 import { render } from '../render';
 
 const App = () => {
-  const [currentPlayer, setCurrentPlayer] = useReplicant<string>('gtaCurrentPlayer', 'dexterw');
+  const [currentPlayer = 'dexterw', setCurrentPlayer] = useReplicant<string, string>('gtaCurrentPlayer', { defaultValue: 'dexterw' });
   const players = nodecg.bundleConfig.gtaTrilogy?.players;
 
   const handlePlayerChange = (event: React.ChangeEvent<HTMLInputElement>) => {

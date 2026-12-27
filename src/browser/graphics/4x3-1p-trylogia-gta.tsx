@@ -1,4 +1,4 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { render } from '../render';
 import styled from 'styled-components';
 import { GtaTimer as TimerType } from '../../types/generated';
@@ -47,8 +47,8 @@ const Donations = styled.div`
 `;
 
 const App = () => {
-  const [timer] = useReplicant<TimerType | undefined>('gtaTimer', undefined);
-  const [showDonationBar] = useReplicant<boolean>('showDonationBar', true);
+  const [timer] = useReplicant<TimerType | undefined, TimerType | undefined>('gtaTimer', { defaultValue: undefined });
+  const [showDonationBar = true] = useReplicant<boolean, boolean>('showDonationBar', { defaultValue: true });
 
   return (
     <ThemeProvider>

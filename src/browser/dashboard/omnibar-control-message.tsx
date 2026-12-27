@@ -1,15 +1,12 @@
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { render } from '../render';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { useEffect, useState } from 'react';
 import { Button, Divider, Fab, Grid, Stack, TextField, Tooltip } from '@mui/material';
 import DeleteIcon from '@mui/icons-material/Delete';
 
 export const App = () => {
-  const [liveOmnibarTextList, setliveOmnibarTextList] = useReplicant<String[]>(
-    'omnibarTextList',
-    []
-  );
+  const [liveOmnibarTextList = [], setliveOmnibarTextList] = useReplicant<String[], String[]>('omnibarTextList', { defaultValue: [] });
   const [localOmnibarTextList, setlocalOmnibarTextList] = useState<String[]>([]);
 
   useEffect(() => {

@@ -1,5 +1,5 @@
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
-import { useListenFor, useReplicant } from 'use-nodecg';
+import { useListenFor, useReplicant } from '@nodecg/react-hooks';
 import { render } from '../render';
 import { Hosterka as HosterkaType } from 'src/types/generated';
 import {
@@ -21,7 +21,7 @@ import { Host, Pronouns } from 'src/types/custom';
 import { pronouns as pronounsMap } from '../pronouns';
 
 const Hosterka = () => {
-  const [hosterka, setHosterka] = useReplicant<HosterkaType | undefined>('hosterka', undefined);
+  const [hosterka, setHosterka] = useReplicant<HosterkaType | undefined, HosterkaType | undefined>('hosterka', { defaultValue: undefined });
   const [hostL, sethostL] = useState<Host>({ name: '', pronouns: '' });
   const [hostR, sethostR] = useState<Host>({ name: '', pronouns: '' });
   const [currentlyShowingNames, setCurrentlyShowingNames] = useState(false);

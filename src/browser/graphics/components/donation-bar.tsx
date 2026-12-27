@@ -1,7 +1,7 @@
 import { TransitionGroup, CSSTransition } from 'react-transition-group';
 import { ReadDonations } from 'src/types/generated';
 import styled from 'styled-components';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { plnFormatter } from 'src/utils/format-pln';
 
 const getDonationColors = (amount: number) => {
@@ -48,7 +48,7 @@ const Donation = ({ donation }: { donation: DonationType }) => {
 };
 
 const DonationBar = () => {
-  const [readDonations] = useReplicant<ReadDonations>('readDonations', []);
+  const [readDonations = []] = useReplicant<ReadDonations, ReadDonations>('readDonations', { defaultValue: [] });
 
   return (
     <DonationBarContainer>
