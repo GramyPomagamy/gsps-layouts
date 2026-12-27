@@ -361,7 +361,7 @@ const Reader = () => {
   );
 };
 
-export const Bids = ({ canComplete = true }: { canComplete?: boolean }) => {
+export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
   const [bids] = useReplicant<BidsType>('allBids', []);
   const [completedBids, setCompletedBids] = useReplicant<number[]>('completedBids', []);
   const [filter, setFilter] = useState('');
@@ -489,18 +489,20 @@ export const Bids = ({ canComplete = true }: { canComplete?: boolean }) => {
             const isCompleted = completedBids?.includes(bid.id) ?? false;
             if (!isCompleted && bidName(bid).includes(filter.toLowerCase())){
               return bid.type === 'challenge' ? (
-                <BidGoal 
-                  bid={bid} 
-                  key={bid.id} 
+                <BidGoal
+                  bid={bid}
+                  key={bid.id}
                   isCompleted={isCompleted}
-                  onToggle={canComplete ? () => toggleBidCompleted(bid.id) : undefined}
+                  onToggle={() => toggleBidCompleted(bid.id)}
+                  canComplete={canComplete}
                 />
               ) : (
-                <BidWar 
-                  bid={bid} 
-                  key={bid.id} 
+                <BidWar
+                  bid={bid}
+                  key={bid.id}
                   isCompleted={isCompleted}
-                  onToggle={canComplete ? () => toggleBidCompleted(bid.id) : undefined}
+                  onToggle={() => toggleBidCompleted(bid.id)}
+                  canComplete={canComplete}
                 />
               );
             }
@@ -512,18 +514,20 @@ export const Bids = ({ canComplete = true }: { canComplete?: boolean }) => {
             const isCompleted = completedBids?.includes(bid.id) ?? false;
             if (isCompleted && bidName(bid).includes(filter.toLowerCase())){
               return bid.type === 'challenge' ? (
-                <BidGoal 
-                  bid={bid} 
-                  key={bid.id} 
+                <BidGoal
+                  bid={bid}
+                  key={bid.id}
                   isCompleted={isCompleted}
-                  onToggle={canComplete ? () => toggleBidCompleted(bid.id) : undefined}
+                  onToggle={() => toggleBidCompleted(bid.id)}
+                  canComplete={canComplete}
                 />
               ) : (
-                <BidWar 
-                  bid={bid} 
-                  key={bid.id} 
+                <BidWar
+                  bid={bid}
+                  key={bid.id}
                   isCompleted={isCompleted}
-                  onToggle={canComplete ? () => toggleBidCompleted(bid.id) : undefined}
+                  onToggle={() => toggleBidCompleted(bid.id)}
+                  canComplete={canComplete}
                 />
               );
             }
@@ -535,7 +539,7 @@ export const Bids = ({ canComplete = true }: { canComplete?: boolean }) => {
   );
 };
 
-const BidGoal = ({ bid, isCompleted, onToggle }: { bid: Bid; isCompleted: boolean; onToggle?: () => void; }) => {
+const BidGoal = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isCompleted: boolean; onToggle?: () => void; canComplete: boolean; }) => {
   function etaUntil(bid: Bid) {
     return bid.runStartTime
       ? dayjs
@@ -585,23 +589,25 @@ const BidGoal = ({ bid, isCompleted, onToggle }: { bid: Bid; isCompleted: boolea
         {bid.rawTotal} zł / {bid.rawGoal} zł{' '}
         {bid.state != 'CLOSED' && <>(pozostało {(bid.rawGoal! - bid.rawTotal).toFixed(0)} zł)</>}
       </p>
-      <FormControlLabel
-        control={
-          <Checkbox 
-            checked={isCompleted} 
-            onChange={onToggle}
-            disabled={!onToggle}
-            sx={{ color: 'white', '&.Mui-checked': { color: 'rgba(85, 170, 85, 1)' } }}
-          />
-        }
-        label="Ukończono"
-        sx={{ justifyContent: 'center', marginTop: '5px' }}
-      />
+      {canComplete ?
+        <FormControlLabel
+          control={
+            <Checkbox
+              checked={isCompleted}
+              onChange={onToggle}
+              disabled={!onToggle}
+              sx={{ color: 'white', '&.Mui-checked': { color: 'rgba(85, 170, 85, 1)' } }}
+            />
+          }
+          label="Ukończono"
+          sx={{ justifyContent: 'center', marginTop: '5px' }}
+        /> : <></>
+      }
     </div>
   );
 };
 
-const BidWar = ({ bid, isCompleted, onToggle }: { bid: Bid; isCompleted: boolean; onToggle?: () => void; }) => {
+const BidWar = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isCompleted: boolean; onToggle: () => void; canComplete: boolean; }) => {
   function etaUntil(bid: Bid) {
     return bid.runStartTime
       ? dayjs
@@ -657,18 +663,20 @@ const BidWar = ({ bid, isCompleted, onToggle }: { bid: Bid; isCompleted: boolean
           );
         })}
       </div>
-      <FormControlLabel
-        control={
-          <Checkbox 
-            checked={isCompleted} 
-            onChange={onToggle}
-            disabled={!onToggle}
-            sx={{ color: 'white', '&.Mui-checked': { color: 'rgba(85, 170, 85, 1)' } }}
-          />
-        }
-        label="Ukończono"
-        sx={{ justifyContent: 'center', marginTop: '5px' }}
-      />
+      { canComplete ?
+        <FormControlLabel
+          control={
+            <Checkbox
+              checked={isCompleted}
+              onChange={onToggle}
+              sx={{ color: 'white', '&.Mui-checked': { color: 'rgba(85, 170, 85, 1)' } }}
+            />
+          }
+          label="Ukończono"
+          sx={{ justifyContent: 'center', marginTop: '5px' }}
+        />
+        : <></>
+      }
     </div>
   );
 };
@@ -922,7 +930,7 @@ const ReaderPanel = () => {
           }}>
           <div id="left" style={{ display: 'flex', gap: '10px', flexDirection: 'column' }}>
             <Reader />
-            <Bids />
+            <Bids canComplete={true}/>
           </div>
           <div id="middle" style={{ display: 'flex', gap: '10px', flexDirection: 'column' }}>
             <Total />
