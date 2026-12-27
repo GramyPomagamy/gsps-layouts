@@ -117,18 +117,8 @@ export const RunStatus = () => {
 };
 
 export const Milestones = () => {
-  const [filter, setFilter] = useState('');
-  const [updating, setUpdating] = useState(false);
   const [milestones] = useReplicant<MilestonesType>('milestones', []);
   const [total] = useReplicant<TotalType | undefined>('total', undefined);
-
-  useListenFor('milestones:updating', () => {
-    setUpdating(true);
-  });
-
-  useListenFor('milestones:updated', () => {
-    setUpdating(false);
-  });
 
   return (
     <Paper sx={{ height: '582px', width: '510px', display: 'flex', flexDirection: 'column' }}>
@@ -139,50 +129,20 @@ export const Milestones = () => {
             textAlign: 'center',
             color: 'white',
             marginTop: '10px',
+            marginBottom: '10px',
           }}>
           CELE
         </h3>
         <div
-          id="filter"
-          style={{
-            display: 'flex',
-            width: '100%',
-            gap: '5px',
-            justifyContent: 'space-between',
-          }}>
-          <TextField
-            label="Filtruj..."
-            value={filter}
-            onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-              setFilter(event.target.value);
-            }}
-            variant="outlined"
-            sx={{ flex: 1 }}
-          />
-          <Tooltip title="Odśwież ręcznie">
-            <Button
-              disabled={updating}
-              onClick={() => {
-                nodecg.sendMessage('updateMilestones');
-              }}
-              aria-label="refresh"
-              color="primary"
-              variant="outlined">
-              {updating ? <CircularProgress /> : <RefreshIcon />}
-            </Button>
-          </Tooltip>
-        </div>
-        <div
           id="milestones"
-          style={{ padding: '5px', height: '453px', overflow: 'auto', marginTop: '5px' }}>
+          style={{ paddingRight: '5px', height: '535px', overflow: 'auto'}}>
           <div id="open-milestones">
             {total && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                 {milestones.map((milestone) => {
                   return (
                     <>
-                      {milestone.name.toLowerCase().includes(filter.toLowerCase()) &&
-                        total.raw! < milestone.amount && (
+                      {total.raw! < milestone.amount && (
                           <>
                             <Milestone
                               key={milestone.name}
@@ -204,8 +164,7 @@ export const Milestones = () => {
                 {milestones.map((milestone) => {
                   return (
                     <>
-                      {milestone.name.toLowerCase().includes(filter.toLowerCase()) &&
-                        total.raw! >= milestone.amount && (
+                      {total.raw! >= milestone.amount && (
                           <>
                             <Milestone
                               key={milestone.name}
@@ -241,7 +200,6 @@ const Milestone = ({
       style={{
         border: '1px solid white',
         borderRadius: '4px',
-        padding: '5px',
         backgroundColor: met ? '#106310' : '#484a48',
         textAlign: 'center',
         display: 'flex',
@@ -370,7 +328,6 @@ const Reader = () => {
 export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
   const [bids] = useReplicant<BidsType>('allBids', []);
   const [completedBids, setCompletedBids] = useReplicant<number[]>('completedBids', []);
-  const [filter, setFilter] = useState('');
   const [updating, setUpdating] = useState(false);
   const [timeLeft, setTimeLeft] = useState(20);
   const refreshTimer = useRef<NodeJS.Timeout>();
@@ -383,10 +340,6 @@ export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
       setCompletedBids([...currentCompleted, bidId]);
     }
   };
-
-  function bidName(bid: Bid) {
-    return `${bid.game} - ${bid.name}`.toLowerCase();
-  }
 
   useListenFor('bids:updating', () => {
     clearInterval(refreshTimer.current);
@@ -433,67 +386,52 @@ export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
           textAlign: 'center',
           color: 'white',
           marginTop: '10px',
+          marginBottom: '10px',
         }}>
         LICYTACJE
       </h3>
-      <div id="refreshCountdown" style={{ textAlign: 'center' }}>
+      <div id="refreshCountdown" style={{display: "flex", width: "100%"}}>
+        <div >
+          <Tooltip title="Odśwież ręcznie" style={{height: "50px", width: "50px", marginRight: "5px"}}>
+            <Button
+              disabled={updating}
+              onClick={() => {
+                nodecg.sendMessage('updateBids');
+              }}
+              aria-label="refresh"
+              color="primary"
+              variant="outlined">
+              {updating ? <CircularProgress /> : <RefreshIcon />}
+            </Button>
+          </Tooltip>
+        </div>
         {updating ? (
-          <>
+          <div style={{flexGrow: 1}}>
             <LinearProgress />
             <p>Odświeżam...</p>
-          </>
+          </div>
         ) : (
-          <>
+          <div style={{flexGrow: 1}}>
             <LinearProgress variant="determinate" value={(timeLeft / 20) * 100} />
-            <p>Odświeżam za {timeLeft} sekund...</p>
-          </>
+            <p>
+            Odświeżam za {timeLeft} sekund...
+            </p>
+          </div>
         )}
-      </div>
-      <div
-        id="filter"
-        style={{
-          display: 'flex',
-          width: '100%',
-          gap: '5px',
-          justifyContent: 'space-between',
-        }}>
-        <TextField
-          label="Filtruj..."
-          value={filter}
-          onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-            setFilter(event.target.value);
-          }}
-          variant="outlined"
-          sx={{ flex: 1 }}
-        />
-        <Tooltip title="Odśwież ręcznie">
-          <Button
-            disabled={updating}
-            onClick={() => {
-              nodecg.sendMessage('updateBids');
-            }}
-            aria-label="refresh"
-            color="primary"
-            variant="outlined">
-            {updating ? <CircularProgress /> : <RefreshIcon />}
-          </Button>
-        </Tooltip>
       </div>
       <div
         id="bids"
         style={{
-          padding: '5px',
-          height: '468px',
+          paddingRight: '5px',
+          height: '525px',
           overflow: 'auto',
-          marginTop: '10px',
           display: 'flex',
           flexDirection: 'column',
-          gap: '5px',
         }}>
         <div id="open-bids" style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
           {bids.map((bid: Bid) => {
             const isCompleted = completedBids?.includes(bid.id) ?? false;
-            if (!isCompleted && bidName(bid).includes(filter.toLowerCase())){
+            if (!isCompleted){
               return bid.type === 'challenge' ? (
                 <BidGoal
                   bid={bid}
@@ -518,7 +456,7 @@ export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
         <div id="closed-bids" style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
           {bids.map((bid: Bid) => {
             const isCompleted = completedBids?.includes(bid.id) ?? false;
-            if (isCompleted && bidName(bid).includes(filter.toLowerCase())){
+            if (isCompleted){
               return bid.type === 'challenge' ? (
                 <BidGoal
                   bid={bid}
@@ -569,7 +507,6 @@ const BidGoal = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isComp
       style={{
         border: '1px solid white',
         borderRadius: '4px',
-        padding: '5px',
         backgroundColor: isCompleted ? 'rgba(85, 170, 85, 0.7)' : bid.state === 'CLOSED' ? 'rgba(255, 204, 0, 0.7)' : '#484a48',
         textAlign: 'center',
         display: 'flex',
@@ -636,7 +573,6 @@ const BidWar = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isCompl
       style={{
         border: '1px solid white',
         borderRadius: '4px',
-        padding: '5px',
         backgroundColor: isCompleted ? 'rgba(85, 170, 85, 0.7)' : bid.state === 'CLOSED' ? 'rgba(255, 204, 0, 0.7)' : '#484a48',
         textAlign: 'center',
         display: 'flex',
@@ -690,7 +626,6 @@ const Donations = () => {
   const [donationsToRead] = useReplicant<DonationsToRead>('donationsToRead', []);
   const [donationsToAccept] = useReplicant<number>('donationsToAccept', 0);
   const [bidsToAccept] = useReplicant<number>('bidsToAccept', 0);
-  const [filter, setFilter] = useState('');
   const [updating, setUpdating] = useState(false);
   const [timeLeft, setTimeLeft] = useState(10);
   const refreshTimer = useRef<NodeJS.Timeout>();
@@ -740,51 +675,38 @@ const Donations = () => {
           textAlign: 'center',
           color: 'white',
           marginTop: '10px',
+          marginBottom: '10px',
         }}>
         DONACJE DO PRZECZYTANIA {donationsToRead.length > 0 ? `(${donationsToRead.length})` : ''}
       </h3>
-      <div id="refreshCountdown" style={{ textAlign: 'center' }}>
+      <div id="refreshCountdown" style={{display: "flex", width: "100%"}}>
+        <div >
+          <Tooltip title="Odśwież ręcznie" style={{height: "50px", width: "50px", marginRight: "5px"}}>
+            <Button
+              disabled={updating}
+              onClick={() => {
+                nodecg.sendMessage('updateDonations');
+              }}
+              aria-label="refresh"
+              color="primary"
+              variant="outlined">
+              {updating ? <CircularProgress /> : <RefreshIcon />}
+            </Button>
+          </Tooltip>
+        </div>
         {updating ? (
-          <>
+          <div style={{flexGrow: 1}}>
             <LinearProgress />
             <p>Odświeżam...</p>
-          </>
+          </div>
         ) : (
-          <>
+          <div style={{flexGrow: 1}}>
             <LinearProgress variant="determinate" value={(timeLeft / 10) * 100} />
-            <p>Odświeżam za {timeLeft} sekund...</p>
-          </>
+            <p>
+            Odświeżam za {timeLeft} sekund...
+            </p>
+          </div>
         )}
-      </div>
-      <div
-        id="filter"
-        style={{
-          display: 'flex',
-          width: '100%',
-          gap: '5px',
-          justifyContent: 'space-between',
-        }}>
-        <TextField
-          label="Filtruj..."
-          value={filter}
-          onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
-            setFilter(event.target.value);
-          }}
-          variant="outlined"
-          sx={{ flex: 1 }}
-        />
-        <Tooltip title="Odśwież ręcznie">
-          <Button
-            disabled={updating}
-            onClick={() => {
-              nodecg.sendMessage('updateDonations');
-            }}
-            aria-label="refresh"
-            color="primary"
-            variant="outlined">
-            {updating ? <CircularProgress /> : <RefreshIcon />}
-          </Button>
-        </Tooltip>
       </div>
       <div style={{ display: 'flex', justifyContent: 'space-between' }}>
         <div style={{ padding: 5 }}>
