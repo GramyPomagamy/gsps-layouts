@@ -155,7 +155,7 @@ const HostPanel = () => {
               gap: '15px',
             }}>
             <div id="left" style={{ display: 'flex', gap: '10px', flexDirection: 'column' }}>
-              <Bids />
+              <Bids canComplete={false} />
             </div>
             <div id="right" style={{ display: 'flex', gap: '10px', flexDirection: 'column' }}>
               <Total />
