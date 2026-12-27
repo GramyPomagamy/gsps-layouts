@@ -131,8 +131,8 @@ export const Milestones = () => {
   });
 
   return (
-    <Paper sx={{ height: '597px', width: '510px', display: 'flex', flexDirection: 'column' }}>
-      <div style={{ marginLeft: '10px', marginRight: '10px' }}>
+    <Paper sx={{ height: '582px', width: '510px', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ marginLeft: '5px', marginRight: '5px' }}>
         <h3
           style={{
             width: '100%',
@@ -174,7 +174,7 @@ export const Milestones = () => {
         </div>
         <div
           id="milestones"
-          style={{ padding: '10px', height: '453px', overflow: 'auto', marginTop: '10px' }}>
+          style={{ padding: '5px', height: '453px', overflow: 'auto', marginTop: '5px' }}>
           <div id="open-milestones">
             {total && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
@@ -279,9 +279,9 @@ const Reader = () => {
   }, [reader]);
 
   return (
-    <Paper sx={{ padding: '15px', width: '520px' }}>
+    <Paper sx={{ padding: '5px', width: '540px' }}>
       <Stack spacing={1} useFlexGap>
-        <Typography variant="h5" style={{ marginBottom: '25px' }} align="center">
+        <Typography variant="h5" style={{ marginBottom: '10px' }} align="center">
           Obecny czytający:
           {reader && (
             <b>
@@ -290,7 +290,7 @@ const Reader = () => {
             </b>
           )}
         </Typography>
-        <Grid container spacing={2} style={{ width: '100%', marginBottom: '25px' }}>
+        <Grid container spacing={2} style={{ width: '100%', marginBottom: '10px' }}>
           <Grid item xs={7}>
             <TextField
               variant="outlined"
@@ -341,21 +341,27 @@ const Reader = () => {
             <>Daj runnerowi znać, że chcesz coś powiedzieć</>
           )}
         </Button>
-        <Button
-          variant="contained"
-          onClick={() => {
-            nodecg.sendMessage('toggleHostMute');
-          }}
-          // status == isMuted (please rename status in the future because it's ambiguous)
-          color={hostMuteStatus ? 'error' : 'success'}>
-          Mikrofon na przerwie{' '}
-          {hostMuteStatus ? <CiMicrophoneOff size={32} /> : <CiMicrophoneOn size={32} />}
-          {twitchCommercialTimer && twitchCommercialTimer.secondsRemaining > 0 ? (
-            <> (Reklamy: {twitchCommercialTimer.secondsRemaining} s)</>
-          ) : (
-            <></>
-          )}
-        </Button>
+        <div style={{display: "flex", alignItems: "center"}}>
+          <Button
+            variant="contained"
+            style={{flexGrow: 1}}
+            onClick={() => {
+              nodecg.sendMessage('toggleHostMute');
+            }}
+            // status == isMuted (please rename status in the future because it's ambiguous)
+            >
+            {hostMuteStatus ? (<>Włącz</>) : (<>Wyłącz</>)}
+            {' '}mikrofon na przerwie
+            {twitchCommercialTimer && twitchCommercialTimer.secondsRemaining > 0 ? (
+              <> (Reklamy: {twitchCommercialTimer.secondsRemaining} s)</>
+            ) : (
+              <></>
+            )}
+          </Button>
+          <div style={{display: "flex", alignItems: "center", paddingLeft: "5px"}}>
+            {hostMuteStatus ? (<><CiMicrophoneOff size={32} color={"red"} /></>) : (<><CiMicrophoneOn color={"green"} size={32} /></>)}
+          </div>
+        </div>
       </Stack>
     </Paper>
   );
@@ -476,7 +482,7 @@ export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
       <div
         id="bids"
         style={{
-          padding: '10px',
+          padding: '5px',
           height: '468px',
           overflow: 'auto',
           marginTop: '10px',
@@ -595,7 +601,6 @@ const BidGoal = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isComp
             <Checkbox
               checked={isCompleted}
               onChange={onToggle}
-              disabled={!onToggle}
               sx={{ color: 'white', '&.Mui-checked': { color: 'rgba(85, 170, 85, 1)' } }}
             />
           }
@@ -926,7 +931,7 @@ const ReaderPanel = () => {
             height: '100%',
             justifyContent: 'center',
             padding: '5px',
-            gap: '15px',
+            gap: '10px',
           }}>
           <div id="left" style={{ display: 'flex', gap: '10px', flexDirection: 'column' }}>
             <Reader />
