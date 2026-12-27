@@ -21,10 +21,10 @@ const LayoutContainer = styled.div<{ useTransparentBackgrounds: boolean }>`
 const LogoFlex = styled.div`
   position: fixed;
   display: flex;
-  top: 250px;
-  width: 1920px;
+  top: 20px;
+  right: 20px;
   align-content: center;
-  justify-content: space-around;
+  justify-content: flex-end;
 `;
 
 const CountdownDiv = styled.div`
@@ -37,7 +37,8 @@ const CountdownDiv = styled.div`
 `;
 
 const Logo = styled.img`
-  width: 55%;
+  width: 576px;
+  height: auto;
 `;
 
 export const Odliczanie = () => {
@@ -62,7 +63,7 @@ export const Odliczanie = () => {
         <CountdownDiv ref={countdownRef}>
           {countdown && countdownRunning && <span className="shadow">{countdown.formatted}</span>}
         </CountdownDiv>
-        <Song top={80} left={0} />
+        <Song top={20} left={20} />
       </LayoutContainer>
     </ThemeProvider>
   );
