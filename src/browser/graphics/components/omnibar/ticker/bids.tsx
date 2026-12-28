@@ -146,7 +146,9 @@ const Bids = ({ onEnd }: { onEnd: () => void }) => {
           <>
             {nextBids.map((bid, index) => {
               return (
-                <Chevron key={bid.id} ref={(el) => (chevronsRef.current[index] = el!)}>
+                <Chevron
+                  key={bid.id}
+                  ref={(el: HTMLSpanElement | null) => (chevronsRef.current[index] = el!)}>
                   ►
                 </Chevron>
               );

@@ -3,8 +3,7 @@ import { TaggedLogger } from './util/tagged-logger';
 import { USER_AGENT } from './util/user-agent';
 import deepEqual from 'deep-equal';
 import { amountFormatter } from '../utils/format-pln';
-import requestPromise from 'request-promise';
-import Bluebird from 'bluebird';
+import needle from 'needle';
 import { Bids } from 'src/types/generated';
 
 const nodecg = get();
@@ -25,59 +24,53 @@ if (config.enabled) update();
 
 /**
  * Grabs the latest bids from the Tracker.
- * @returns {Promise} - A Q.all promise.
+ * @returns {Promise} - A promise.
  */
-function update() {
+async function update() {
   nodecg.sendMessage('bids:updating');
   clearTimeout(updateTimeout);
 
-  const currentPromise = requestPromise({
-    uri: CURRENT_BIDS_URL,
-    json: true,
-    headers: { 'accept-language': 'pl', 'User-Agent': USER_AGENT },
-  });
+  try {
+    const [currentBidsResponse, allBidsResponse] = await Promise.all([
+      needle('get', CURRENT_BIDS_URL, {
+        headers: { 'accept-language': 'pl', 'User-Agent': USER_AGENT },
+      }),
+      needle('get', BIDS_URL, {
+        headers: { 'accept-language': 'pl', 'User-Agent': USER_AGENT },
+      }),
+    ]);
 
-  const allPromise = requestPromise({
-    uri: BIDS_URL,
-    json: true,
-    headers: { 'accept-language': 'pl', 'User-Agent': USER_AGENT },
-  });
+    const currentBids = processRawBids(currentBidsResponse.body);
+    const allBids = processRawBids(allBidsResponse.body);
 
-  return Bluebird.all([currentPromise, allPromise])
-    .then(([currentBidsJSON, allBidsJSON]) => {
-      const currentBids = processRawBids(currentBidsJSON);
-      const allBids = processRawBids(allBidsJSON);
-
-      // Bits incentives are always marked as "hidden", so they will never show in "current".
-      // We must manually add them to "current".
-      allBids.forEach((bid) => {
-        if (!bid.isBitsChallenge) {
-          return;
-        }
-
-        const bidAlreadyExistsInCurrentBids = currentBids.find(
-          (currentBid) => currentBid.id === bid.id
-        );
-        if (!bidAlreadyExistsInCurrentBids) {
-          currentBids.unshift(bid);
-        }
-      });
-
-      if (!deepEqual(allBidsRep.value, allBids)) {
-        allBidsRep.value = allBids;
+    // Bits incentives are always marked as "hidden", so they will never show in "current".
+    // We must manually add them to "current".
+    allBids.forEach((bid) => {
+      if (!bid.isBitsChallenge) {
+        return;
       }
 
-      if (!deepEqual(currentBidsRep.value, currentBids)) {
-        currentBidsRep.value = currentBids;
+      const bidAlreadyExistsInCurrentBids = currentBids.find(
+        (currentBid) => currentBid.id === bid.id
+      );
+      if (!bidAlreadyExistsInCurrentBids) {
+        currentBids.unshift(bid);
       }
-    })
-    .catch((err) => {
-      bidsLog.error('Error updating bids:', err);
-    })
-    .finally(() => {
-      nodecg.sendMessage('bids:updated');
-      updateTimeout = setTimeout(update, POLL_INTERVAL);
     });
+
+    if (!deepEqual(allBidsRep.value, allBids)) {
+      allBidsRep.value = allBids;
+    }
+
+    if (!deepEqual(currentBidsRep.value, currentBids)) {
+      currentBidsRep.value = currentBids;
+    }
+  } catch (err) {
+    bidsLog.error('Error updating bids:', err);
+  } finally {
+    nodecg.sendMessage('bids:updated');
+    updateTimeout = setTimeout(update, POLL_INTERVAL);
+  }
 }
 
 function processRawBids(bids: any[]) {

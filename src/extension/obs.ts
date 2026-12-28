@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 import OBSWebSocket from 'obs-websocket-js';
 import FoobarControl from './foobar';
-import request from 'request';
+import needle from 'needle';
 import { Commentators, Hosterka, ObsData, WindowInfo } from '../types/generated';
 import { Cropper, Asset, TransformProperties } from '../types/custom';
 import { get } from './util/nodecg';
@@ -164,11 +164,11 @@ async function reconnectToOBS() {
 
 function resetHosting() {
   hosterkaReplicant.value = {
-      hostL: { name: '', pronouns: '' },
-      hostR: { name: '', pronouns: '' },
-    };
-    showBidsPanel.value = false;
-    showPrizePanel.value = false;
+    hostL: { name: '', pronouns: '' },
+    hostR: { name: '', pronouns: '' },
+  };
+  showBidsPanel.value = false;
+  showPrizePanel.value = false;
 }
 
 function resetVideos() {
@@ -430,36 +430,44 @@ function resetAllCrops() {
   }
 }
 
-function refreshWindows(cropperIndex: number) {
+async function refreshWindows(cropperIndex: number) {
   const cropperConfig = obsDataReplicant.value!.croppers[cropperIndex];
 
-  request(cropperConfig!.url, { headers: { 'User-Agent': USER_AGENT } }, (error, response, body) => {
-    if (!error && response.statusCode === 200) {
-      let windows;
-      try {
-        windows = JSON.parse(body) as WindowInfo[];
-      } catch (e) {
-        log.error(
-          `Could not parse windows for ${cropperConfig!.name}, response not a valid JSON:\n\t`,
-          body
-        );
-        return;
-      }
-      const windowsInfo = {
-        cropperIndex,
-        windows,
-      };
-      nodecg.sendMessage('windowsRefreshed', windowsInfo);
-    } else {
-      let msg = `Could not get windows for ${cropperConfig!.name}`;
-      if (error) {
-        msg = `${msg}:\n${error.message}`;
-      } else if (response) {
-        msg = `${msg}, response code ${response.statusCode}`;
-      }
-      log.error(msg);
-    }
-  });
+  let response;
+  try {
+    response = await needle('get', cropperConfig!.url, {
+      headers: { 'User-Agent': USER_AGENT },
+      parse_response: false,
+    });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    log.error(`Could not get windows for ${cropperConfig!.name}:\n${message}`);
+    return;
+  }
+
+  if (response.statusCode !== 200) {
+    log.error(
+      `Could not get windows for ${cropperConfig!.name}, response code ${response.statusCode}`
+    );
+    return;
+  }
+
+  let windows;
+  try {
+    windows = JSON.parse(response.body) as WindowInfo[];
+  } catch (e) {
+    log.error(
+      `Could not parse windows for ${cropperConfig!.name}, response not a valid JSON:\n\t`,
+      response.body
+    );
+    return;
+  }
+
+  const windowsInfo = {
+    cropperIndex,
+    windows,
+  };
+  nodecg.sendMessage('windowsRefreshed', windowsInfo);
 }
 
 function addCropper() {
@@ -503,26 +511,24 @@ async function getRecordingPath(): Promise<string> {
 }
 
 async function showOnlySource(sceneName: string, sourceName: string): Promise<boolean> {
-    try {
-        const { sceneItems } =
-            await obs.call('GetSceneItemList', { sceneName });
+  try {
+    const { sceneItems } = await obs.call('GetSceneItemList', { sceneName });
 
-        const requests = sceneItems.map((item: any) => ({
-            requestType: 'SetSceneItemEnabled' as const,
-            requestData: {
-                sceneName,
-                sceneItemId: item['sceneItemId'],
-                sceneItemEnabled: item['sourceName'] === sourceName
-            }
-        }));
+    const requests = sceneItems.map((item: any) => ({
+      requestType: 'SetSceneItemEnabled' as const,
+      requestData: {
+        sceneName,
+        sceneItemId: item['sceneItemId'],
+        sceneItemEnabled: item['sourceName'] === sourceName,
+      },
+    }));
 
-        await obs.callBatch(requests);
-        return true;
-
-    } catch (error) {
-        log.error(`[OBS] showOnlySource failed (${sceneName}): ${error}`);
-        return false;
-    }
+    await obs.callBatch(requests);
+    return true;
+  } catch (error) {
+    log.error(`[OBS] showOnlySource failed (${sceneName}): ${error}`);
+    return false;
+  }
 }
 
 obs.on('CurrentProgramSceneChanged', (data) => {
@@ -674,4 +680,7 @@ nodecg.listenFor('modifyCropper', ({ cropperIndex, newCropper }) =>
 );
 nodecg.listenFor('removeCropper', removeCropper);
 nodecg.listenFor('toggleHostMute', toggleHostMute);
-nodecg.listenFor('show-source', async (data) => await showOnlySource(data.sceneName, data.sourceName));
+nodecg.listenFor(
+  'show-source',
+  async (data) => await showOnlySource(data.sceneName, data.sourceName)
+);

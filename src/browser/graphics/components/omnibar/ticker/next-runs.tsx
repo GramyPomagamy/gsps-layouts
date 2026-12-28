@@ -184,7 +184,9 @@ const NextRuns = ({ onEnd }: { onEnd: () => void }) => {
           <>
             {nextRuns.map((run, index) => {
               return (
-                <Chevron key={run.id} ref={(el) => (chevronsRef.current[index] = el!)}>
+                <Chevron
+                  key={run.id}
+                  ref={(el: HTMLSpanElement | null) => (chevronsRef.current[index] = el!)}>
                   ►
                 </Chevron>
               );
@@ -196,7 +198,7 @@ const NextRuns = ({ onEnd }: { onEnd: () => void }) => {
         <>
           {nextRuns.map((run, index) => {
             return (
-              <Run ref={(el) => (runsRef.current[index] = el!)} key={run.id}>
+              <Run ref={(el: HTMLDivElement | null) => (runsRef.current[index] = el!)} key={run.id}>
                 <div>{timeToRun(run)}</div>
                 <div>
                   {run.game} {run.category && <> - {run.category}</>}{' '}

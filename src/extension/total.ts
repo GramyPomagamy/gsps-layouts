@@ -1,5 +1,5 @@
 import type { Donation } from '../types/custom';
-import request from 'request';
+import needle from 'needle';
 import { plnFormatter } from '../utils/format-pln';
 import type { Configschema } from '../types/generated/configschema';
 import io from 'socket.io-client';
@@ -118,46 +118,51 @@ function manuallyUpdateTotal() {
  * Updates the "total" replicant with the latest value from the GDQ Tracker API.
  * @returns {Promise} - A promise.
  */
-function updateTotal() {
-  return new Promise((resolve, reject) => {
-    if (!config.enabled) {
-      totalLog.debug("updateTotal called but tracker is disabled");
-      reject("Tracker integration is disabled");
-      return;
-    }
-    request(TOTAL_URL, { headers: { 'User-Agent': USER_AGENT } }, (error, response, body) => {
-      if (!error && response.statusCode === 200) {
-        let stats;
-        try {
-          stats = JSON.parse(body);
-        } catch (e) {
-          totalLog.error('Could not parse total, response not valid JSON:\n\t', body);
-          return;
-        }
+async function updateTotal() {
+  if (!config.enabled) {
+    totalLog.debug('updateTotal called but tracker is disabled');
+    throw new Error('Tracker integration is disabled');
+  }
 
-        const freshTotal = parseFloat(stats.agg.total_amount || 0);
-
-        if (freshTotal === totalReplicant.value!.raw) {
-          resolve(false);
-        } else {
-          totalReplicant.value = {
-            raw: freshTotal,
-            formatted: plnFormatter.format(freshTotal),
-          };
-          resolve(true);
-        }
-      } else {
-        let msg = 'Could not get donation total, unknown error';
-        if (error) {
-          msg = `Could not get donation total:\n${error.message}`;
-        } else if (response) {
-          msg = `Could not get donation total, response code ${response.statusCode}`;
-        }
-        totalLog.error(msg);
-        reject(msg);
-      }
+  let response;
+  try {
+    response = await needle('get', TOTAL_URL, {
+      headers: { 'User-Agent': USER_AGENT },
+      parse_response: false,
     });
-  });
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    const msg = `Could not get donation total:\n${message}`;
+    totalLog.error(msg);
+    throw new Error(msg);
+  }
+
+  if (response.statusCode !== 200) {
+    const msg = `Could not get donation total, response code ${response.statusCode}`;
+    totalLog.error(msg);
+    throw new Error(msg);
+  }
+
+  let stats;
+  try {
+    stats = JSON.parse(response.body);
+  } catch (e) {
+    const msg = 'Could not parse total, response not valid JSON';
+    totalLog.error(`${msg}:\n\t`, response.body);
+    throw new Error(msg);
+  }
+
+  const freshTotal = parseFloat(stats.agg.total_amount || 0);
+
+  if (freshTotal === totalReplicant.value!.raw) {
+    return false;
+  }
+
+  totalReplicant.value = {
+    raw: freshTotal,
+    formatted: plnFormatter.format(freshTotal),
+  };
+  return true;
 }
 
 /**
