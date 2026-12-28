@@ -15,8 +15,13 @@ import {
 import { AutoUpdateTotal, Total } from 'src/types/generated';
 
 export const App = () => {
-  const [total] = useReplicant<Total | undefined, Total | undefined>('total', { defaultValue: undefined });
-  const [autoUpdateTotal = false, setAutoUpdateTotal] = useReplicant<AutoUpdateTotal, AutoUpdateTotal>('autoUpdateTotal', { defaultValue: false });
+  const [total] = useReplicant<Total | undefined, Total | undefined>('total', {
+    defaultValue: undefined,
+  });
+  const [autoUpdateTotal = false, setAutoUpdateTotal] = useReplicant<
+    AutoUpdateTotal,
+    AutoUpdateTotal
+  >('autoUpdateTotal', { defaultValue: false });
 
   return (
     <DashboardThemeProvider>

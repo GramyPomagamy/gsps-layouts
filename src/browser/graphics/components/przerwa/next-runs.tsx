@@ -38,8 +38,14 @@ const UpcomingRuns = styled.div`
 `;
 
 export const NextRuns = () => {
-  const [currentRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
-  const [runs = []] = useReplicant<RunDataArray, RunDataArray>('runDataArray', { defaultValue: [], bundle: 'nodecg-speedcontrol' });
+  const [currentRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>(
+    'runDataActiveRun',
+    { defaultValue: undefined, bundle: 'nodecg-speedcontrol' },
+  );
+  const [runs = []] = useReplicant<RunDataArray, RunDataArray>('runDataArray', {
+    defaultValue: [],
+    bundle: 'nodecg-speedcontrol',
+  });
   const [upcomingRuns, setUpcomingRuns] = useState<RunData[]>([]);
 
   useEffect(() => {

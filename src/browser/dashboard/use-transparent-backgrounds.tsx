@@ -4,7 +4,10 @@ import { Checkbox, FormControlLabel, FormGroup } from '@mui/material';
 import { render } from '../render';
 
 const App = () => {
-  const [useTransparentBackgrounds = true, setUseTransparentBackgrounds] = useReplicant<boolean, boolean>('useTransparentBackgrounds', { defaultValue: true });
+  const [useTransparentBackgrounds = true, setUseTransparentBackgrounds] = useReplicant<
+    boolean,
+    boolean
+  >('useTransparentBackgrounds', { defaultValue: true });
 
   return (
     <DashboardThemeProvider>

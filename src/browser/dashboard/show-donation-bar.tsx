@@ -4,7 +4,10 @@ import { Checkbox, FormControlLabel, FormGroup } from '@mui/material';
 import { render } from '../render';
 
 const App = () => {
-  const [showDonationBar = true, setShowDonationBar] = useReplicant<boolean, boolean>('showDonationBar', { defaultValue: true });
+  const [showDonationBar = true, setShowDonationBar] = useReplicant<boolean, boolean>(
+    'showDonationBar',
+    { defaultValue: true },
+  );
 
   return (
     <DashboardThemeProvider>

@@ -5,7 +5,9 @@ import { Button, Grid, Typography } from '@mui/material';
 import { GtaTimer } from '../../types/generated';
 
 const App = () => {
-  const [timer] = useReplicant<GtaTimer | undefined, GtaTimer | undefined>('gtaTimer', { defaultValue: undefined });
+  const [timer] = useReplicant<GtaTimer | undefined, GtaTimer | undefined>('gtaTimer', {
+    defaultValue: undefined,
+  });
 
   return (
     <DashboardThemeProvider>

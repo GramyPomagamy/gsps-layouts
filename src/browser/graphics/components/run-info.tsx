@@ -28,7 +28,10 @@ const RunInfo = ({
   fontSize: number;
   hideSecondaryGameInfo?: boolean;
 }) => {
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>(
+    'runDataActiveRun',
+    { defaultValue: undefined, bundle: 'nodecg-speedcontrol' },
+  );
   let runInfo: String[] = [];
   if (activeRun?.category) runInfo.push(activeRun.category);
   if (activeRun?.system) runInfo.push(activeRun.system);

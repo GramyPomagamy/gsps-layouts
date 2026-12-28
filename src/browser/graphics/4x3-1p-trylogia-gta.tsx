@@ -47,8 +47,12 @@ const Donations = styled.div`
 `;
 
 const App = () => {
-  const [timer] = useReplicant<TimerType | undefined, TimerType | undefined>('gtaTimer', { defaultValue: undefined });
-  const [showDonationBar = true] = useReplicant<boolean, boolean>('showDonationBar', { defaultValue: true });
+  const [timer] = useReplicant<TimerType | undefined, TimerType | undefined>('gtaTimer', {
+    defaultValue: undefined,
+  });
+  const [showDonationBar = true] = useReplicant<boolean, boolean>('showDonationBar', {
+    defaultValue: true,
+  });
 
   return (
     <ThemeProvider>

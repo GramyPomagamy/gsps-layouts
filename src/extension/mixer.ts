@@ -19,10 +19,13 @@ const channelIdToName = {
   '7': 'Gra2',
   '11': 'Donacje',
 };
-const channelNameToId = Object.entries(channelIdToName).reduce((acc, [id, name]) => {
-  acc[name] = id;
-  return acc;
-}, {} as Record<string, string>);
+const channelNameToId = Object.entries(channelIdToName).reduce(
+  (acc, [id, name]) => {
+    acc[name] = id;
+    return acc;
+  },
+  {} as Record<string, string>,
+);
 const mixerSignalLevels = nodecg.Replicant<{ [key in keyof typeof channelNameToId]: number }>(
   'mixerSignalLevels',
   {
@@ -31,9 +34,9 @@ const mixerSignalLevels = nodecg.Replicant<{ [key in keyof typeof channelNameToI
         acc[name] = -Infinity;
         return acc;
       },
-      { '': -Infinity } as Record<string, number>
+      { '': -Infinity } as Record<string, number>,
     ),
-  }
+  },
 );
 
 nodecg.Replicant<{ [key in keyof typeof channelNameToId]: number }>('mixerThresholdLevels', {
@@ -42,7 +45,7 @@ nodecg.Replicant<{ [key in keyof typeof channelNameToId]: number }>('mixerThresh
       acc[name] = -30;
       return acc;
     },
-    { '': +Infinity } as Record<string, number>
+    { '': +Infinity } as Record<string, number>,
   ),
 });
 

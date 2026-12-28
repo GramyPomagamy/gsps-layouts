@@ -19,29 +19,40 @@ const channelIdToName = {
   '11': 'Donacje',
 };
 
-const channelNameToId = Object.entries(channelIdToName).reduce((acc, [id, name]) => {
-  acc[name] = id;
-  return acc;
-}, {} as Record<string, string>);
+const channelNameToId = Object.entries(channelIdToName).reduce(
+  (acc, [id, name]) => {
+    acc[name] = id;
+    return acc;
+  },
+  {} as Record<string, string>,
+);
 
 export const MicThreshold = () => {
-  const [mixerThresholdLevels = Object.keys(channelNameToId).reduce(
+  const [
+    mixerThresholdLevels = Object.keys(channelNameToId).reduce(
       (acc, name) => {
         acc[name] = -30;
         return acc;
       },
-      { '': +Infinity } as Record<string, number>
-    ), setMixerThresholdLevels] = useReplicant<{
-    [key in keyof typeof channelNameToId]: number;
-  }, {
-    [key in keyof typeof channelNameToId]: number;
-  }>('mixerThresholdLevels', { defaultValue: Object.keys(channelNameToId).reduce(
+      { '': +Infinity } as Record<string, number>,
+    ),
+    setMixerThresholdLevels,
+  ] = useReplicant<
+    {
+      [key in keyof typeof channelNameToId]: number;
+    },
+    {
+      [key in keyof typeof channelNameToId]: number;
+    }
+  >('mixerThresholdLevels', {
+    defaultValue: Object.keys(channelNameToId).reduce(
       (acc, name) => {
         acc[name] = -30;
         return acc;
       },
-      { '': +Infinity } as Record<string, number>
-    ) });
+      { '': +Infinity } as Record<string, number>,
+    ),
+  });
 
   const [localThresholdLevels, setLocalThresholdLevels] = useState<{
     [key in keyof typeof channelNameToId]: number;
@@ -51,8 +62,8 @@ export const MicThreshold = () => {
         acc[name] = -30;
         return acc;
       },
-      { '': +Infinity } as Record<string, number>
-    )
+      { '': +Infinity } as Record<string, number>,
+    ),
   );
 
   const debounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);

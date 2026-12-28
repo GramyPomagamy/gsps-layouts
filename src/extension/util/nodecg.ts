@@ -1,4 +1,4 @@
-import NodeCG from "@nodecg/types";
+import NodeCG from '@nodecg/types';
 import { Configschema } from '../../types/generated';
 
 let nodecg: NodeCG.ServerAPI<Configschema>;

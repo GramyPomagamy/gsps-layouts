@@ -84,7 +84,10 @@ const Player3 = styled.div`
 `;
 
 export const App = () => {
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>(
+    'runDataActiveRun',
+    { defaultValue: undefined, bundle: 'nodecg-speedcontrol' },
+  );
 
   return (
     <ThemeProvider>

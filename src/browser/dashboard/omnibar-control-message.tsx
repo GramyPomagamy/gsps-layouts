@@ -6,7 +6,10 @@ import { Button, Divider, Fab, Grid, Stack, TextField, Tooltip } from '@mui/mate
 import DeleteIcon from '@mui/icons-material/Delete';
 
 export const App = () => {
-  const [liveOmnibarTextList = [], setliveOmnibarTextList] = useReplicant<String[], String[]>('omnibarTextList', { defaultValue: [] });
+  const [liveOmnibarTextList = [], setliveOmnibarTextList] = useReplicant<String[], String[]>(
+    'omnibarTextList',
+    { defaultValue: [] },
+  );
   const [localOmnibarTextList, setlocalOmnibarTextList] = useState<String[]>([]);
 
   useEffect(() => {

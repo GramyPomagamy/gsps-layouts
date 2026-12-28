@@ -49,7 +49,7 @@ export function deltaToTimeStr(ms: number) {
   if (ms < 0) {
     negative = true;
   }
-  let str = "";
+  let str = '';
   const seconds = Math.floor((Math.abs(ms) / 1000) % 60);
   const minutes = Math.floor((Math.abs(ms) / (1000 * 60)) % 60);
   const hours = Math.floor(Math.abs(ms) / (1000 * 60 * 60));
@@ -60,10 +60,8 @@ export function deltaToTimeStr(ms: number) {
       str += `${hours}:`;
     }
   }
-  str += `${padTimeNumber(Math.abs(minutes))}:${padTimeNumber(
-    Math.abs(seconds)
-  )}`;
-  if (str.charAt(0) != "-" && ms != 0) {
+  str += `${padTimeNumber(Math.abs(minutes))}:${padTimeNumber(Math.abs(seconds))}`;
+  if (str.charAt(0) != '-' && ms != 0) {
     str = `+${str}`;
   }
   return str;

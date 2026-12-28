@@ -8,7 +8,9 @@ import { Autocomplete, Button, Container, Stack, TextField, Typography } from '@
 type Cropper = { index: number; windows: WindowInfo[]; name: string };
 
 export const App = () => {
-  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', { defaultValue: undefined });
+  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', {
+    defaultValue: undefined,
+  });
   const [croppers, setCroppers] = useState<Cropper[]>([]);
 
   useEffect(() => {

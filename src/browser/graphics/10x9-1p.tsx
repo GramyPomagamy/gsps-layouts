@@ -52,8 +52,13 @@ const Donations = styled.div`
 `;
 
 export const App = () => {
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
-  const [showDonationBar = true] = useReplicant<boolean, boolean>('showDonationBar', { defaultValue: true });
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>(
+    'runDataActiveRun',
+    { defaultValue: undefined, bundle: 'nodecg-speedcontrol' },
+  );
+  const [showDonationBar = true] = useReplicant<boolean, boolean>('showDonationBar', {
+    defaultValue: true,
+  });
 
   return (
     <ThemeProvider>

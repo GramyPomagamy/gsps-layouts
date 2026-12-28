@@ -69,10 +69,18 @@ const Flag = styled.img<{ country: string }>`
 
 const Nameplate = ({ player }: { player: RunDataPlayer }) => {
   const [nameCycle = 0] = useReplicant<NameCycle, NameCycle>('nameCycle', { defaultValue: 0 });
-  const [runnersChannel = []] = useReplicant<Runner[], Runner[]>('liveRunnerChannel', { defaultValue: [] });
+  const [runnersChannel = []] = useReplicant<Runner[], Runner[]>('liveRunnerChannel', {
+    defaultValue: [],
+  });
   const nameRef = useRef(null);
-  const [mixerSignalLevels] = useReplicant<{ [key in Channel]: number } | undefined, { [key in Channel]: number } | undefined>('mixerSignalLevels', { defaultValue: undefined });
-  const [mixerThresholdLevels] = useReplicant<{ [key in Channel]: number } | undefined, { [key in Channel]: number } | undefined>('mixerThresholdLevels', { defaultValue: undefined });
+  const [mixerSignalLevels] = useReplicant<
+    { [key in Channel]: number } | undefined,
+    { [key in Channel]: number } | undefined
+  >('mixerSignalLevels', { defaultValue: undefined });
+  const [mixerThresholdLevels] = useReplicant<
+    { [key in Channel]: number } | undefined,
+    { [key in Channel]: number } | undefined
+  >('mixerThresholdLevels', { defaultValue: undefined });
 
   return (
     <NameplateContainer

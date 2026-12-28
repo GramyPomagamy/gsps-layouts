@@ -6,7 +6,7 @@ import { get } from './util/nodecg';
 const nodecg = get();
 const oengusImportStatus = nodecg.Replicant<OengusImportStatus>(
   'oengusImportStatus',
-  'nodecg-speedcontrol'
+  'nodecg-speedcontrol',
 );
 const runDataArray = nodecg.Replicant<RunDataArray>('runDataArray', 'nodecg-speedcontrol');
 

@@ -8,7 +8,7 @@ let cycleTimeout: NodeJS.Timeout;
 const nameCycleReplicant = nodecg.Replicant<NameCycle>('nameCycle');
 const activeRunReplicant = nodecg.Replicant<RunDataActiveRun>(
   'runDataActiveRun',
-  'nodecg-speedcontrol'
+  'nodecg-speedcontrol',
 );
 const readerAlertReplicant = nodecg.Replicant('readerAlert');
 const playerStreamsReplicant = nodecg.Replicant<PlayerStreams>('playerStreams', {

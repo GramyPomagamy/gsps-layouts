@@ -27,7 +27,10 @@ const Image = styled.img`
 `;
 
 export const Carousel = () => {
-  const [mediaBoxItem] = useReplicant<MediaBoxItem | undefined, MediaBoxItem | undefined>('mediaBoxItem', { defaultValue: undefined });
+  const [mediaBoxItem] = useReplicant<MediaBoxItem | undefined, MediaBoxItem | undefined>(
+    'mediaBoxItem',
+    { defaultValue: undefined },
+  );
   const [splitsTimer = 0] = useReplicant<number, number>('gtaSplitsTimer', { defaultValue: 0 });
   const [mediaTimer = 0] = useReplicant<number, number>('gtaMediaTimer', { defaultValue: 0 });
   const [running, setRunning] = React.useState(true);

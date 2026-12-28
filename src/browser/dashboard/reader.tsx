@@ -19,7 +19,9 @@ import { pronouns as pronounsMap } from '../pronouns';
 import { Reader } from 'src/types/generated';
 
 export const App = () => {
-  const [reader, setReader] = useReplicant<Reader | undefined, Reader | undefined>('reader', { defaultValue: undefined });
+  const [reader, setReader] = useReplicant<Reader | undefined, Reader | undefined>('reader', {
+    defaultValue: undefined,
+  });
   const [readerName, setReaderName] = useState('');
   const [readerPronouns, setReaderPronouns] = useState<Pronouns>('');
 

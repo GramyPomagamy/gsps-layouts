@@ -25,7 +25,7 @@ nodecg.listenFor(
         createVoDTimeStamp(timestamp, run, recordingName);
       }
     }
-  }
+  },
 );
 
 function createVoDTimeStamp(timestamp: number, run: RunDataActiveRun, recordingName: string) {
@@ -58,7 +58,7 @@ function createVoDTimeStamp(timestamp: number, run: RunDataActiveRun, recordingN
             log.error(`Błąd przy zapisywaniu pliku CSV! ${err}`);
           }
         }
-      }
+      },
     );
   } else {
     log.info('Brak obecnej gry!');

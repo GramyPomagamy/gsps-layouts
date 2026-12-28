@@ -48,7 +48,9 @@ const Donation = ({ donation }: { donation: DonationType }) => {
 };
 
 const DonationBar = () => {
-  const [readDonations = []] = useReplicant<ReadDonations, ReadDonations>('readDonations', { defaultValue: [] });
+  const [readDonations = []] = useReplicant<ReadDonations, ReadDonations>('readDonations', {
+    defaultValue: [],
+  });
 
   return (
     <DonationBarContainer>

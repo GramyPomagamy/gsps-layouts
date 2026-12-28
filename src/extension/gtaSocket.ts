@@ -4,7 +4,7 @@ import { completionRep } from './util/gtaReplicants';
 import { USER_AGENT } from './util/user-agent';
 
 const config = nodecg().bundleConfig.gtaTrilogy?.socket;
-if(config) {
+if (config) {
   const socket = io('ws://' + config.address + ':' + config.port, {
     extraHeaders: { 'User-Agent': USER_AGENT },
   });
@@ -20,5 +20,3 @@ if(config) {
     completionRep.value = data;
   });
 }
-
-

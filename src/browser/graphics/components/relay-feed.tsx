@@ -2,18 +2,17 @@ import { Fragment, useEffect, useRef } from 'react';
 import { RunDataActiveRun } from 'speedcontrol/src/types/schemas';
 import { RunDataPlayer, RunDataTeam } from 'speedcontrol/src/types';
 import Nameplate from './nameplate';
-  
+
 type RelayPlayerGridProps = {
   activeRun: RunDataActiveRun | undefined;
   containers: readonly React.ComponentType<React.PropsWithChildren>[];
 };
 
-export default function RelayPlayerGrid({activeRun, containers,}: RelayPlayerGridProps) {
-
+export default function RelayPlayerGrid({ activeRun, containers }: RelayPlayerGridProps) {
   const getCurrentRelayRunner = (team: RunDataTeam): RunDataPlayer | undefined =>
     team.players.find((player) => player.id === team.relayPlayerID);
   const lastSentSources = useRef<Record<string, string>>({});
-  const relayState = activeRun?.teams ?.map((team) => team.relayPlayerID) .join('|');
+  const relayState = activeRun?.teams?.map((team) => team.relayPlayerID).join('|');
 
   useEffect(() => {
     if (!activeRun?.relay) {
@@ -33,12 +32,12 @@ export default function RelayPlayerGrid({activeRun, containers,}: RelayPlayerGri
       if (lastSentSources.current[sceneName] === sourceName) {
         return;
       }
-	  
+
       lastSentSources.current[sceneName] = sourceName;
-      nodecg.sendMessage('show-source', {sceneName, sourceName,});
+      nodecg.sendMessage('show-source', { sceneName, sourceName });
     });
   }, [relayState]);
-  
+
   const renderPlayerName = (teamIndex: number): JSX.Element => {
     if (!activeRun) {
       return <></>;
@@ -50,10 +49,7 @@ export default function RelayPlayerGrid({activeRun, containers,}: RelayPlayerGri
           {activeRun.teams.map((team) => (
             <Fragment key={team.id}>
               {team.players.map((player) => (
-                <Nameplate
-                  key={player.id}
-                  player={player}
-                />
+                <Nameplate key={player.id} player={player} />
               ))}
             </Fragment>
           ))}
@@ -72,21 +68,15 @@ export default function RelayPlayerGrid({activeRun, containers,}: RelayPlayerGri
     if (!currentRelayRunner) {
       return <></>;
     }
-    
-	return (
-      <Nameplate player={currentRelayRunner}/>
-    );
+
+    return <Nameplate player={currentRelayRunner} />;
   };
 
   return (
     <>
-      {containers.map(
-        (Container, index) => (
-          <Container key={index}>
-            {renderPlayerName(index)}
-          </Container>
-        )
-      )}
+      {containers.map((Container, index) => (
+        <Container key={index}>{renderPlayerName(index)}</Container>
+      ))}
     </>
   );
 }

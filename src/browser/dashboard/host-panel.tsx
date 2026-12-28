@@ -8,14 +8,22 @@ import { Bid, Prize } from 'src/types/custom';
 import { Countdown as CountdownType } from 'src/types/generated';
 
 export const BidPrizePanel = () => {
-  const [currentBid = null] = useReplicant<Bid | null, Bid | null>('currentlyShownBid', { defaultValue: null });
-  const [currentPrize = null] = useReplicant<Prize | null, Prize | null>('currentlyShownPrize', { defaultValue: null });
+  const [currentBid = null] = useReplicant<Bid | null, Bid | null>('currentlyShownBid', {
+    defaultValue: null,
+  });
+  const [currentPrize = null] = useReplicant<Prize | null, Prize | null>('currentlyShownPrize', {
+    defaultValue: null,
+  });
   const [shownItemOnPanel, setShownItemOnPanel] = useState<{
     type: 'bid' | 'prize';
     data: Bid | Prize;
   } | null>(null);
-  const [showPrizePanel = false] = useReplicant<boolean, boolean>('showPrizePanel', { defaultValue: false });
-  const [showBidPanel = false] = useReplicant<boolean, boolean>('showBidsPanel', { defaultValue: false });
+  const [showPrizePanel = false] = useReplicant<boolean, boolean>('showPrizePanel', {
+    defaultValue: false,
+  });
+  const [showBidPanel = false] = useReplicant<boolean, boolean>('showBidsPanel', {
+    defaultValue: false,
+  });
 
   useEffect(() => {
     if (!currentBid) return;
@@ -84,8 +92,13 @@ export const BidPrizePanel = () => {
 };
 
 const Countdown = () => {
-  const [hostCountdown] = useReplicant<CountdownType | undefined, CountdownType | undefined>('hostCountdown', { defaultValue: undefined });
-  const [hostCountdownRunning = false] = useReplicant<boolean, boolean>('hostCountdownRunning', { defaultValue: false });
+  const [hostCountdown] = useReplicant<CountdownType | undefined, CountdownType | undefined>(
+    'hostCountdown',
+    { defaultValue: undefined },
+  );
+  const [hostCountdownRunning = false] = useReplicant<boolean, boolean>('hostCountdownRunning', {
+    defaultValue: false,
+  });
 
   function countdownStyles() {
     const underLimitColor = '#357C3C';

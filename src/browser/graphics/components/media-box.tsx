@@ -35,8 +35,14 @@ const MediaBox = ({
   useBreakItem?: boolean;
   useFullHeight?: boolean;
 }) => {
-  const [mediaBoxItem] = useReplicant<MediaBoxItem | undefined, MediaBoxItem | undefined>('mediaBoxItem', { defaultValue: undefined });
-  const [breakMediaBoxItem] = useReplicant<MediaBoxItem | undefined, MediaBoxItem | undefined>('mediaBoxItemBreak', { defaultValue: undefined });
+  const [mediaBoxItem] = useReplicant<MediaBoxItem | undefined, MediaBoxItem | undefined>(
+    'mediaBoxItem',
+    { defaultValue: undefined },
+  );
+  const [breakMediaBoxItem] = useReplicant<MediaBoxItem | undefined, MediaBoxItem | undefined>(
+    'mediaBoxItemBreak',
+    { defaultValue: undefined },
+  );
   const mediaBoxRef = useRef(null);
 
   if (useBreakItem) {

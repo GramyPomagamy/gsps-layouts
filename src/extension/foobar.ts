@@ -16,7 +16,7 @@ class FoobarControl {
     needle('post', `${this.address}/api/player/pause/toggle`, {}, { user_agent: USER_AGENT }).catch(
       (error) => {
         this.log.error('Błąd przy (od)pauzowaniu foobara: ' + error.message);
-      }
+      },
     );
   }
 
@@ -24,7 +24,7 @@ class FoobarControl {
     needle('post', `${this.address}/api/player?isMuted=true`, {}, { user_agent: USER_AGENT }).catch(
       (error) => {
         this.log.error('Błąd przy wyciszaniu foobara: ' + error.message);
-      }
+      },
     );
   }
 
@@ -33,7 +33,7 @@ class FoobarControl {
       'post',
       `${this.address}/api/player?isMuted=false`,
       {},
-      { user_agent: USER_AGENT }
+      { user_agent: USER_AGENT },
     ).catch((error) => {
       this.log.error('Błąd przy odciszaniu foobara: ' + error.message);
     });
@@ -47,7 +47,7 @@ class FoobarControl {
       'post',
       `${this.address}/api/player?volume=${volume}`,
       {},
-      { user_agent: USER_AGENT }
+      { user_agent: USER_AGENT },
     ).catch((error) => {
       this.log.error('Błąd przy ustawianiu głośności: ' + error.message);
     });
@@ -58,7 +58,7 @@ class FoobarControl {
       const playerInfo: NeedleResponse = await needle(
         'get',
         `${this.address}/api/player?columns=${encodeURIComponent('%artist%,%title%')}`,
-        { user_agent: USER_AGENT }
+        { user_agent: USER_AGENT },
       );
       if (
         playerInfo.body.player.activeItem.columns[0] &&

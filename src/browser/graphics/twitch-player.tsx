@@ -15,7 +15,10 @@ function getPlayerInfo(params: URLSearchParams) {
 export const TwitchPlayer = () => {
   const params = useMemo(() => getPlayerInfo(new URLSearchParams(window.location.search)), []);
   const { width, height, playerSlot } = params;
-  const [playerStreams] = useReplicant<PlayerStreams | undefined, PlayerStreams | undefined>('playerStreams', { defaultValue: undefined });
+  const [playerStreams] = useReplicant<PlayerStreams | undefined, PlayerStreams | undefined>(
+    'playerStreams',
+    { defaultValue: undefined },
+  );
   const [channel, setChannel] = useState('');
 
   useEffect(() => {

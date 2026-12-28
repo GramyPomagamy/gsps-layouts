@@ -17,8 +17,13 @@ import { render } from '../render';
 
 const App = () => {
   const [splits = []] = useReplicant<GtaSplits, GtaSplits>('gtaSplits', { defaultValue: [] });
-  const [timer] = useReplicant<GtaTimer | undefined, GtaTimer | undefined>('gtaTimer', { defaultValue: undefined });
-  const [currentSplit = 'GTA III'] = useReplicant<GtaCurrentSplit, GtaCurrentSplit>('gtaCurrentSplit', { defaultValue: 'GTA III' });
+  const [timer] = useReplicant<GtaTimer | undefined, GtaTimer | undefined>('gtaTimer', {
+    defaultValue: undefined,
+  });
+  const [currentSplit = 'GTA III'] = useReplicant<GtaCurrentSplit, GtaCurrentSplit>(
+    'gtaCurrentSplit',
+    { defaultValue: 'GTA III' },
+  );
 
   return (
     <DashboardThemeProvider>

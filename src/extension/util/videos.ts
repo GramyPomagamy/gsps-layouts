@@ -8,7 +8,7 @@ export class Videos {
   constructor(
     videoAssets: Asset[] | undefined,
     currentIndex: number,
-    lastVideo: Asset | undefined
+    lastVideo: Asset | undefined,
   ) {
     if (videoAssets === undefined) {
       videoAssets = [];

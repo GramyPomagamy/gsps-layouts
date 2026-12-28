@@ -5,7 +5,10 @@ import { Button, FormControlLabel, FormGroup, Grid, Switch, Typography } from '@
 import { SecondaryTimer } from 'src/types/generated';
 
 export const App = () => {
-  const [timer, setTimer] = useReplicant<SecondaryTimer | undefined, SecondaryTimer | undefined>('secondaryTimer', { defaultValue: undefined });
+  const [timer, setTimer] = useReplicant<SecondaryTimer | undefined, SecondaryTimer | undefined>(
+    'secondaryTimer',
+    { defaultValue: undefined },
+  );
 
   return (
     <DashboardThemeProvider>

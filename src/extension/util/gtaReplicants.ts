@@ -10,7 +10,9 @@ export const splitsTimerRep = nodecg().Replicant('gtaSplitsTimer');
 export const completionRep = nodecg().Replicant('gtaCompletion', {
   defaultValue: '0',
 });
-export const currentSplitRep = nodecg().Replicant<"GTA III" | "GTA: Vice City" | "GTA: San Andreas" | undefined>('gtaCurrentSplit', {
+export const currentSplitRep = nodecg().Replicant<
+  'GTA III' | 'GTA: Vice City' | 'GTA: San Andreas' | undefined
+>('gtaCurrentSplit', {
   defaultValue: 'GTA III',
 });
 

@@ -42,9 +42,17 @@ const Logo = styled.img`
 `;
 
 export const Odliczanie = () => {
-  const [countdown] = useReplicant<Countdown | undefined, Countdown | undefined>('countdown', { defaultValue: undefined });
-  const [countdownRunning = false] = useReplicant<CountdownRunning, CountdownRunning>('countdownRunning', { defaultValue: false });
-  const [useTransparentBackgrounds = true] = useReplicant<boolean, boolean>('useTransparentBackgrounds', { defaultValue: true });
+  const [countdown] = useReplicant<Countdown | undefined, Countdown | undefined>('countdown', {
+    defaultValue: undefined,
+  });
+  const [countdownRunning = false] = useReplicant<CountdownRunning, CountdownRunning>(
+    'countdownRunning',
+    { defaultValue: false },
+  );
+  const [useTransparentBackgrounds = true] = useReplicant<boolean, boolean>(
+    'useTransparentBackgrounds',
+    { defaultValue: true },
+  );
   const [logoAssets = []] = useReplicant<Asset[], Asset[]>('assets:logo', { defaultValue: [] });
   const countdownRef = useRef(null);
 

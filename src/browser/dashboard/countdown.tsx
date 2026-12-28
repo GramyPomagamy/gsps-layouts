@@ -6,8 +6,13 @@ import { useEffect, useState } from 'react';
 import { Countdown, CountdownRunning } from '../../types/generated';
 
 export const App = () => {
-  const [countdown] = useReplicant<Countdown | undefined, Countdown | undefined>('countdown', { defaultValue: undefined });
-  const [countdownRunning = false] = useReplicant<CountdownRunning, CountdownRunning>('countdownRunning', { defaultValue: false });
+  const [countdown] = useReplicant<Countdown | undefined, Countdown | undefined>('countdown', {
+    defaultValue: undefined,
+  });
+  const [countdownRunning = false] = useReplicant<CountdownRunning, CountdownRunning>(
+    'countdownRunning',
+    { defaultValue: false },
+  );
   const [countdownText, setCountdownText] = useState('10:00');
 
   useEffect(() => {

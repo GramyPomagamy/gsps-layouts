@@ -18,8 +18,14 @@ import { Runner } from 'src/types/custom/runner';
 import { RunDataActiveRun } from 'speedcontrol/src/types';
 
 export const App = () => {
-  const [liveRunnerChannel = [], setliveRunnerChannel] = useReplicant<Runner[], Runner[]>('liveRunnerChannel', { defaultValue: [] });
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [liveRunnerChannel = [], setliveRunnerChannel] = useReplicant<Runner[], Runner[]>(
+    'liveRunnerChannel',
+    { defaultValue: [] },
+  );
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>(
+    'runDataActiveRun',
+    { defaultValue: undefined, bundle: 'nodecg-speedcontrol' },
+  );
 
   function getPlayersName() {
     return activeRun?.teams.flatMap((team) => team.players).map((player) => player.name);

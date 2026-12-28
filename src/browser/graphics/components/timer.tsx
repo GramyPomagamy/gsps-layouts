@@ -34,8 +34,14 @@ const Estimate = styled.span`
 `;
 
 export const Timer = ({ fontSize }: { fontSize: number }) => {
-  const [timer] = useReplicant<TimerType | undefined, TimerType | undefined>('timer', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [timer] = useReplicant<TimerType | undefined, TimerType | undefined>('timer', {
+    defaultValue: undefined,
+    bundle: 'nodecg-speedcontrol',
+  });
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>(
+    'runDataActiveRun',
+    { defaultValue: undefined, bundle: 'nodecg-speedcontrol' },
+  );
   return (
     <>
       {timer && (

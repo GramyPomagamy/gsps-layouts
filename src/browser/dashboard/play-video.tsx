@@ -7,7 +7,9 @@ import { ObsData } from 'src/types/generated';
 const intermissionSceneName = nodecg.bundleConfig.obs.scenes?.intermission;
 
 export const App = () => {
-  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', { defaultValue: undefined });
+  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', {
+    defaultValue: undefined,
+  });
   return (
     <DashboardThemeProvider>
       {obsData && (

@@ -26,10 +26,19 @@ export const App = () => {
 };
 
 const AssetTimeouts = () => {
-  const [mediaBoxAssets = []] = useReplicant<Asset[], Asset[]>('assets:media-box', { defaultValue: [] });
-  const [mediaBoxBreakAssets = []] = useReplicant<Asset[], Asset[]>('assets:media-box-break', { defaultValue: [] });
-  const [logoCycles = [], setLogoCycles] = useReplicant<LogoCycle[], LogoCycle[]>('logoCycles', { defaultValue: [] });
-  const [logoCyclesBreak = [], setLogoCyclesBreak] = useReplicant<LogoCycle[], LogoCycle[]>('logoCyclesBreak', { defaultValue: [] });
+  const [mediaBoxAssets = []] = useReplicant<Asset[], Asset[]>('assets:media-box', {
+    defaultValue: [],
+  });
+  const [mediaBoxBreakAssets = []] = useReplicant<Asset[], Asset[]>('assets:media-box-break', {
+    defaultValue: [],
+  });
+  const [logoCycles = [], setLogoCycles] = useReplicant<LogoCycle[], LogoCycle[]>('logoCycles', {
+    defaultValue: [],
+  });
+  const [logoCyclesBreak = [], setLogoCyclesBreak] = useReplicant<LogoCycle[], LogoCycle[]>(
+    'logoCyclesBreak',
+    { defaultValue: [] },
+  );
   const [localLogoCycles, setLocalLogoCycles] = useState<LogoCycle[]>([]);
   const [localLogoCyclesBreak, setLocalLogoCyclesBreak] = useState<LogoCycle[]>([]);
   const [currentTab, setCurrentTab] = useState(0);

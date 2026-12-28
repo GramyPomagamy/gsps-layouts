@@ -23,7 +23,10 @@ import { channels } from '../channels';
 import DeleteIcon from '@mui/icons-material/Delete';
 
 export const App = () => {
-  const [liveCommentatorList = [], setLiveCommentatorList] = useReplicant<Commentators, Commentators>('commentators', { defaultValue: [] });
+  const [liveCommentatorList = [], setLiveCommentatorList] = useReplicant<
+    Commentators,
+    Commentators
+  >('commentators', { defaultValue: [] });
   const [localCommentatorList, setLocalCommentatorList] = useState<Commentators>([]);
 
   useEffect(() => {
@@ -123,22 +126,17 @@ export const App = () => {
                     value={commentator.channel}
                     label="Kanał"
                     onChange={(event: SelectChangeEvent) => {
-                      updateCommentatorChannel(
-                        index,
-                        event.target.value as Channel
-                      );
-                    }}
-                  >
+                      updateCommentatorChannel(index, event.target.value as Channel);
+                    }}>
                     {channels.map((channel) => (
                       <MenuItem key={channel.value} value={channel.value}>
                         <span
                           style={{
                             color: channel.color,
                             backgroundColor: channel.backgroundColor,
-                            padding: "2px 6px",
-                            borderRadius: "4px",
-                          }}
-                        >
+                            padding: '2px 6px',
+                            borderRadius: '4px',
+                          }}>
                           {channel.name}
                         </span>
                       </MenuItem>
@@ -174,9 +172,7 @@ export const App = () => {
         </Button>
         <Button
           variant="contained"
-          disabled={
-            liveCommentatorList === localCommentatorList
-          }
+          disabled={liveCommentatorList === localCommentatorList}
           onClick={() => {
             setLiveCommentatorList(localCommentatorList);
           }}>

@@ -65,9 +65,17 @@ const Team2FinishTime = styled.div`
 `;
 
 export const App = () => {
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
-  const [showDonationBar = true] = useReplicant<boolean, boolean>('showDonationBar', { defaultValue: true });
-  const [timer] = useReplicant<TimerType | undefined, TimerType | undefined>('timer', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>(
+    'runDataActiveRun',
+    { defaultValue: undefined, bundle: 'nodecg-speedcontrol' },
+  );
+  const [showDonationBar = true] = useReplicant<boolean, boolean>('showDonationBar', {
+    defaultValue: true,
+  });
+  const [timer] = useReplicant<TimerType | undefined, TimerType | undefined>('timer', {
+    defaultValue: undefined,
+    bundle: 'nodecg-speedcontrol',
+  });
 
   const [placements, setPlacements] = useState<
     {
@@ -79,7 +87,7 @@ export const App = () => {
           state: 'forfeit' | 'completed';
           milliseconds: number;
           timestamp: number;
-        }
+        },
       ];
     }[]
   >([]);
@@ -114,7 +122,7 @@ export const App = () => {
     setPlacements(
       Object.entries(timer.teamFinishTimes)
         .sort(([, a], [, b]) => a.milliseconds - b.milliseconds)
-        .map((p, i) => ({ place: i + 1, placementData: p }))
+        .map((p, i) => ({ place: i + 1, placementData: p })),
     );
   }, [timer]);
 

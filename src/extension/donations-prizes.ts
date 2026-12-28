@@ -51,7 +51,7 @@ async function loginToTracker(): Promise<void> {
         headers: {
           referer: LOGIN_URL,
         },
-      }
+      },
     );
 
     if (resp2.statusCode !== 302 || (resp2.cookies && !resp2.cookies['tracker_session'])) {
@@ -108,7 +108,7 @@ async function updateToReadDonations() {
     const resp = await needle(
       'get',
       `${rootURL}/search?event=${eventID}&type=donation&feed=toread`,
-      { cookies: cookies, user_agent: USER_AGENT }
+      { cookies: cookies, user_agent: USER_AGENT },
     );
     const currentDonations = processToReadDonations(resp.body);
     const donationBids = await getDonationBids();
@@ -128,17 +128,17 @@ async function updateToReadDonations() {
     const donationsToAcceptResp = await needle(
       'get',
       `${rootURL}/search?event=${eventID}&type=donation&commentstate=PENDING&transactionstate=COMPLETED`,
-      { cookies: cookies, user_agent: USER_AGENT }
+      { cookies: cookies, user_agent: USER_AGENT },
     );
     donationsToAcceptReplicant.value = donationsToAcceptResp.body.length;
 
     const bidsToAcceptResp = await needle(
       'get',
       `${rootURL}/search?event=${eventID}&type=bidtarget&state=PENDING`,
-      { cookies: cookies, user_agent: USER_AGENT }
+      { cookies: cookies, user_agent: USER_AGENT },
     );
     const filteredBidsToAccept = (bidsToAcceptResp.body as Array<any>).filter(
-      (bid) => bid.fields.total != '0.00'
+      (bid) => bid.fields.total != '0.00',
     );
     bidsToAcceptReplicant.value = filteredBidsToAccept.length;
 
@@ -161,7 +161,7 @@ async function getDonationBids(): Promise<Tracker.DonationBid[]> {
       {
         cookies: cookies,
         user_agent: USER_AGENT,
-      }
+      },
     );
     return resp.body;
   } catch (err) {
@@ -180,14 +180,10 @@ async function setDonationAsRead(id: number, name: string, amount: number): Prom
   }
 
   try {
-    const resp = await needle(
-      'get',
-      `${rootURL}/edit?type=donation&id=${id}` + '&readstate=READ',
-      {
-        cookies: cookies,
-        user_agent: USER_AGENT,
-      }
-    );
+    const resp = await needle('get', `${rootURL}/edit?type=donation&id=${id}` + '&readstate=READ', {
+      cookies: cookies,
+      user_agent: USER_AGENT,
+    });
     if (resp.statusCode === 200) {
       donationsLog.info(`Pomyślnie zaznaczono donację ${id} jako przeczytaną`);
     } else {
@@ -245,7 +241,7 @@ async function getRecentlyReadDonations() {
     const resp = await needle(
       'get',
       `${rootURL}/search?event=${config!.eventID}&type=donation&readstate=READ`,
-      { cookies: cookies, user_agent: USER_AGENT }
+      { cookies: cookies, user_agent: USER_AGENT },
     );
 
     const recentlyReadDonations: ReadDonations = (resp.body as Array<any>)

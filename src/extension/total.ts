@@ -79,7 +79,7 @@ if (socketConfig.enabled) {
   totalLog.warn(
     `cfg/${nodecg.bundleName}.json has the donation socket disabled.` +
       '\n\tThis means that we cannot receive new incoming PayPal donations from the tracker,' +
-      '\n\tand that donation notifications will not be displayed as a result. The total also will not update.'
+      '\n\tand that donation notifications will not be displayed as a result. The total also will not update.',
   );
 }
 

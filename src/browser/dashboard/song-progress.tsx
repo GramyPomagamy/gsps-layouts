@@ -11,7 +11,10 @@ function formatSeconds(inputSeconds: number): string {
 }
 
 const App = () => {
-  const [songProgress = { duration: 0, position: 0 }] = useReplicant<SongProgress, SongProgress>('songProgress', { defaultValue: { duration: 0, position: 0 } });
+  const [songProgress = { duration: 0, position: 0 }] = useReplicant<SongProgress, SongProgress>(
+    'songProgress',
+    { defaultValue: { duration: 0, position: 0 } },
+  );
 
   return (
     <DashboardThemeProvider>

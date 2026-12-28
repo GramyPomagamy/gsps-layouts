@@ -81,7 +81,7 @@ const Bids = ({ onEnd }: { onEnd: () => void }) => {
             labelRef.current,
             { x: '-5px', duration: 1 },
             { x: '0px', duration: 1 },
-            'showLabel'
+            'showLabel',
           );
           tl.to(labelRef.current, { opacity: 1, duration: 1 }, 'showLabel');
 
@@ -96,12 +96,12 @@ const Bids = ({ onEnd }: { onEnd: () => void }) => {
             tl.to(
               chevronsRef.current[index]!,
               { color: '#5f3ac2', duration: 0.5 },
-              `show-${bids[index]!.id}`
+              `show-${bids[index]!.id}`,
             );
             tl.to(
               bidsRef.current[index]!,
               { opacity: 1, duration: 0.5 },
-              `show-${bids[index]!.id}`
+              `show-${bids[index]!.id}`,
             );
 
             // hide each bid
@@ -109,12 +109,12 @@ const Bids = ({ onEnd }: { onEnd: () => void }) => {
             tl.to(
               chevronsRef.current[index]!,
               { color: 'rgb(60, 60, 60)', duration: 0.5 },
-              `hide-${bids[index]!.id}`
+              `hide-${bids[index]!.id}`,
             );
             tl.to(
               bidsRef.current[index]!,
               { opacity: 0, duration: 0.5 },
-              `hide-${bids[index]!.id}`
+              `hide-${bids[index]!.id}`,
             );
           }
 
