@@ -51,7 +51,7 @@ async function update() {
       }
 
       const bidAlreadyExistsInCurrentBids = currentBids.find(
-        (currentBid) => currentBid.id === bid.id
+        (currentBid) => currentBid.id === bid.id,
       );
       if (!bidAlreadyExistsInCurrentBids) {
         currentBids.unshift(bid);
@@ -156,7 +156,7 @@ function processRawBids(bids: any[]) {
         "Child bid #%d's parent (bid #%s) could not be found." +
           ' This child bid will be discarded!',
         bid.pk,
-        bid.fields.parent
+        bid.fields.parent,
       );
     }
   });
@@ -205,7 +205,7 @@ function processRawBids(bids: any[]) {
 
 function sortBidsByEarliestEndTime(
   a: { fields: { speedrun__endtime: string }; runEndTime: number },
-  b: { fields: { speedrun__endtime: string }; runEndTime: number }
+  b: { fields: { speedrun__endtime: string }; runEndTime: number },
 ) {
   // Raw format from tracker.
   if (a.fields && b.fields) {

@@ -1,7 +1,7 @@
 import { useReplicant } from '@nodecg/react-hooks';
 import { MediaBoxItem } from '../../../../types/custom/mediaBoxItem';
 import styled from 'styled-components';
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { SwitchTransition, CSSTransition } from 'react-transition-group';
 import { CompletionTime } from './completion-time';
 
@@ -27,11 +27,15 @@ const Image = styled.img`
 `;
 
 export const Carousel = () => {
-  const [mediaBoxItem] = useReplicant<MediaBoxItem | undefined, MediaBoxItem | undefined>('mediaBoxItem', { defaultValue: undefined });
+  const [mediaBoxItem] = useReplicant<MediaBoxItem | undefined, MediaBoxItem | undefined>(
+    'mediaBoxItem',
+    { defaultValue: undefined },
+  );
   const [splitsTimer = 0] = useReplicant<number, number>('gtaSplitsTimer', { defaultValue: 0 });
   const [mediaTimer = 0] = useReplicant<number, number>('gtaMediaTimer', { defaultValue: 0 });
   const [running, setRunning] = React.useState(true);
   const [state, setState] = React.useState(true);
+  const transitionRef = useRef<HTMLDivElement>(null);
 
   nodecg.listenFor('timerFinish', () => {
     setRunning(false);
@@ -60,11 +64,14 @@ export const Carousel = () => {
         <SwitchTransition mode="out-in">
           <CSSTransition
             key={state ? 'Splits' : mediaBoxItem.asset.name}
+            nodeRef={transitionRef}
             appear
             in={true}
             timeout={1000}
             classNames="fade">
-            {state ? <CompletionTime /> : <Image src={mediaBoxItem.asset.url} />}
+            <div ref={transitionRef} style={{ width: '100%', height: '100%' }}>
+              {state ? <CompletionTime /> : <Image src={mediaBoxItem.asset.url} />}
+            </div>
           </CSSTransition>
         </SwitchTransition>
       )}

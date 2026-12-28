@@ -29,7 +29,9 @@ const HostNick = styled.div`
 `;
 
 const Host = () => {
-  const [reader] = useReplicant<Reader | undefined, Reader | undefined>('reader', { defaultValue: undefined });
+  const [reader] = useReplicant<Reader | undefined, Reader | undefined>('reader', {
+    defaultValue: undefined,
+  });
   const readerRef = useRef(null);
 
   return (

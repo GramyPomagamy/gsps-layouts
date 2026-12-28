@@ -9,7 +9,7 @@ const logger = new TaggedLogger('VODEventLogger');
 const obsDataReplicant = nodecg.Replicant<ObsData>('obsData');
 const activeRunReplicant = nodecg.Replicant<RunDataActiveRun>(
   'runDataActiveRun',
-  'nodecg-speedcontrol'
+  'nodecg-speedcontrol',
 );
 const hosterkaReplicant = nodecg.Replicant<Hosterka>('hosterka');
 const readerReplicant = nodecg.Replicant<Reader>('reader');
@@ -19,7 +19,7 @@ function write(json: { vodTimestampMs?: number; utcTimestampMs?: number; [key: s
   if (!(obsDataReplicant.value?.recording && obsDataReplicant.value?.recordingPath)) {
     logger.warn(
       'Not recording or improperly configured recording path. ' +
-        [obsDataReplicant.value?.recording, obsDataReplicant.value?.recordingPath].join(', ')
+        [obsDataReplicant.value?.recording, obsDataReplicant.value?.recordingPath].join(', '),
     );
     return;
   }

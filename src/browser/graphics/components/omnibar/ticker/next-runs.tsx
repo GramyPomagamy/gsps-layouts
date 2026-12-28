@@ -61,7 +61,7 @@ const NextRuns = ({ onEnd }: { onEnd: () => void }) => {
     if (!runDataArray.value) return undefined;
 
     const filteredRunArray = runDataArray.value.filter(
-      (run: any) => !run.customData['hideOnStream']
+      (run: any) => !run.customData['hideOnStream'],
     );
     const runIndex = findRunIndex(filteredRunArray);
     if (obsData.value && obsData.value.scene) {
@@ -116,7 +116,7 @@ const NextRuns = ({ onEnd }: { onEnd: () => void }) => {
             labelRef.current,
             { x: '-5px', duration: 1 },
             { x: '0px', duration: 1 },
-            'showLabel'
+            'showLabel',
           );
           tl.to(labelRef.current, { opacity: 1, duration: 1 }, 'showLabel');
 
@@ -131,12 +131,12 @@ const NextRuns = ({ onEnd }: { onEnd: () => void }) => {
             tl.to(
               chevronsRef.current[index]!,
               { color: '#5f3ac2', duration: 0.5 },
-              `showRun-${runs[index]!.id}`
+              `showRun-${runs[index]!.id}`,
             );
             tl.to(
               runsRef.current[index]!,
               { opacity: 1, duration: 0.5 },
-              `showRun-${runs[index]!.id}`
+              `showRun-${runs[index]!.id}`,
             );
 
             // hide each run
@@ -144,12 +144,12 @@ const NextRuns = ({ onEnd }: { onEnd: () => void }) => {
             tl.to(
               chevronsRef.current[index]!,
               { color: 'rgb(60, 60, 60)', duration: 0.5 },
-              `hideRun-${runs[index]!.id}`
+              `hideRun-${runs[index]!.id}`,
             );
             tl.to(
               runsRef.current[index]!,
               { opacity: 0, duration: 0.5 },
-              `hideRun-${runs[index]!.id}`
+              `hideRun-${runs[index]!.id}`,
             );
           }
 
@@ -167,7 +167,7 @@ const NextRuns = ({ onEnd }: { onEnd: () => void }) => {
               x: '-5px',
               duration: 1,
             },
-            'hideLabel'
+            'hideLabel',
           );
         }, 200);
       }, parentRef);
@@ -186,7 +186,9 @@ const NextRuns = ({ onEnd }: { onEnd: () => void }) => {
               return (
                 <Chevron
                   key={run.id}
-                  ref={(el: HTMLSpanElement | null) => (chevronsRef.current[index] = el!)}>
+                  ref={(el: HTMLSpanElement | null) => {
+                    chevronsRef.current[index] = el!;
+                  }}>
                   ►
                 </Chevron>
               );
@@ -198,7 +200,11 @@ const NextRuns = ({ onEnd }: { onEnd: () => void }) => {
         <>
           {nextRuns.map((run, index) => {
             return (
-              <Run ref={(el: HTMLDivElement | null) => (runsRef.current[index] = el!)} key={run.id}>
+              <Run
+                ref={(el: HTMLDivElement | null) => {
+                  runsRef.current[index] = el!;
+                }}
+                key={run.id}>
                 <div>{timeToRun(run)}</div>
                 <div>
                   {run.game} {run.category && <> - {run.category}</>}{' '}

@@ -37,7 +37,9 @@ const GuideContainer = styled.div`
 `;
 
 export const PlayerInfo = () => {
-  const [currentPlayer = ''] = useReplicant<string, string>('gtaCurrentPlayer', { defaultValue: '' });
+  const [currentPlayer = ''] = useReplicant<string, string>('gtaCurrentPlayer', {
+    defaultValue: '',
+  });
   const [currentGuide = ''] = useReplicant<string, string>('gtaCurrentGuide', { defaultValue: '' });
   return (
     <Main>

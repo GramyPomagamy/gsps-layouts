@@ -1,4 +1,4 @@
-import { RunDataTeam, RunDataPlayer } from "speedcontrol/src/types";
+import { RunDataTeam, RunDataPlayer } from 'speedcontrol/src/types';
 
 const getCurrentRelayRunner = (team: RunDataTeam) => {
   let currentRelayRunner: RunDataPlayer | undefined;

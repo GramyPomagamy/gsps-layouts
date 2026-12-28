@@ -2,7 +2,7 @@ import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { useReplicant } from '@nodecg/react-hooks';
 import React, { useEffect, useState, useRef } from 'react';
 import { Box, Slider, Typography } from '@mui/material';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
 import SyncIcon from '@mui/icons-material/Sync';
 import { render } from '../render';
 
@@ -19,29 +19,40 @@ const channelIdToName = {
   '11': 'Donacje',
 };
 
-const channelNameToId = Object.entries(channelIdToName).reduce((acc, [id, name]) => {
-  acc[name] = id;
-  return acc;
-}, {} as Record<string, string>);
+const channelNameToId = Object.entries(channelIdToName).reduce(
+  (acc, [id, name]) => {
+    acc[name] = id;
+    return acc;
+  },
+  {} as Record<string, string>,
+);
 
 export const MicThreshold = () => {
-  const [mixerThresholdLevels = Object.keys(channelNameToId).reduce(
+  const [
+    mixerThresholdLevels = Object.keys(channelNameToId).reduce(
       (acc, name) => {
         acc[name] = -30;
         return acc;
       },
-      { '': +Infinity } as Record<string, number>
-    ), setMixerThresholdLevels] = useReplicant<{
-    [key in keyof typeof channelNameToId]: number;
-  }, {
-    [key in keyof typeof channelNameToId]: number;
-  }>('mixerThresholdLevels', { defaultValue: Object.keys(channelNameToId).reduce(
+      { '': +Infinity } as Record<string, number>,
+    ),
+    setMixerThresholdLevels,
+  ] = useReplicant<
+    {
+      [key in keyof typeof channelNameToId]: number;
+    },
+    {
+      [key in keyof typeof channelNameToId]: number;
+    }
+  >('mixerThresholdLevels', {
+    defaultValue: Object.keys(channelNameToId).reduce(
       (acc, name) => {
         acc[name] = -30;
         return acc;
       },
-      { '': +Infinity } as Record<string, number>
-    ) });
+      { '': +Infinity } as Record<string, number>,
+    ),
+  });
 
   const [localThresholdLevels, setLocalThresholdLevels] = useState<{
     [key in keyof typeof channelNameToId]: number;
@@ -51,8 +62,8 @@ export const MicThreshold = () => {
         acc[name] = -30;
         return acc;
       },
-      { '': +Infinity } as Record<string, number>
-    )
+      { '': +Infinity } as Record<string, number>,
+    ),
   );
 
   const debounceTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -128,12 +139,15 @@ export const MicThreshold = () => {
     <DashboardThemeProvider>
       <Box
         ref={scrollContainerRef}
-        display="grid"
-        gridTemplateColumns="70px 1fr 70px"
-        gap={2}
-        rowGap={1}
-        alignItems="center"
-        sx={{ maxWidth: '100vw', margin: '5px auto' }}>
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: '70px 1fr 70px',
+          gap: 2,
+          rowGap: 1,
+          alignItems: 'center',
+          maxWidth: '100vw',
+          margin: '5px auto',
+        }}>
         {Object.entries(localThresholdLevels).map(([key, value]) => {
           if (key.length !== 0) {
             return (
@@ -180,8 +194,8 @@ export const MicThreshold = () => {
           }
         })}
         <Box
-          gridColumn="span 3"
           sx={{
+            gridColumn: 'span 3',
             mt: 1,
             display: 'flex',
             justifyContent: 'center',

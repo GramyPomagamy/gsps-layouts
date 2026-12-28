@@ -10,10 +10,21 @@ import { useEffect, useState } from 'react';
 const intermissionSceneName = nodecg.bundleConfig.obs.scenes?.intermission;
 
 export const App = () => {
-  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', { defaultValue: undefined });
-  const [timer] = useReplicant<Timer | undefined, Timer | undefined>('timer', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
-  const [runData] = useReplicant<RunDataArray | undefined, RunDataArray | undefined>('runDataArray', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
-  const [runDataActiveRunSurrounding] = useReplicant<RunDataActiveRunSurrounding | undefined, RunDataActiveRunSurrounding | undefined>('runDataActiveRunSurrounding', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', {
+    defaultValue: undefined,
+  });
+  const [timer] = useReplicant<Timer | undefined, Timer | undefined>('timer', {
+    defaultValue: undefined,
+    bundle: 'nodecg-speedcontrol',
+  });
+  const [runData] = useReplicant<RunDataArray | undefined, RunDataArray | undefined>(
+    'runDataArray',
+    { defaultValue: undefined, bundle: 'nodecg-speedcontrol' },
+  );
+  const [runDataActiveRunSurrounding] = useReplicant<
+    RunDataActiveRunSurrounding | undefined,
+    RunDataActiveRunSurrounding | undefined
+  >('runDataActiveRunSurrounding', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
   const [nextRun, setNextRun] = useState<RunData | undefined>(undefined);
   const [nextRunGameName, setNextRunGameName] = useState<string>('');
 

@@ -6,8 +6,13 @@ import { useEffect, useState } from 'react';
 import { Countdown, CountdownRunning } from '../../types/generated';
 
 export const App = () => {
-  const [countdown] = useReplicant<Countdown | undefined, Countdown | undefined>('countdown', { defaultValue: undefined });
-  const [countdownRunning = false] = useReplicant<CountdownRunning, CountdownRunning>('countdownRunning', { defaultValue: false });
+  const [countdown] = useReplicant<Countdown | undefined, Countdown | undefined>('countdown', {
+    defaultValue: undefined,
+  });
+  const [countdownRunning = false] = useReplicant<CountdownRunning, CountdownRunning>(
+    'countdownRunning',
+    { defaultValue: false },
+  );
   const [countdownText, setCountdownText] = useState('10:00');
 
   useEffect(() => {
@@ -30,7 +35,7 @@ export const App = () => {
         fullWidth
       />
       <Grid container spacing={3}>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <Button
             variant="contained"
             onClick={() => {
@@ -40,7 +45,7 @@ export const App = () => {
             Rozpocznij odliczanie
           </Button>
         </Grid>
-        <Grid item xs={6}>
+        <Grid size={6}>
           <Button
             variant="contained"
             onClick={() => {

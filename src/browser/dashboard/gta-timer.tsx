@@ -5,7 +5,9 @@ import { Button, Grid, Typography } from '@mui/material';
 import { GtaTimer } from '../../types/generated';
 
 const App = () => {
-  const [timer] = useReplicant<GtaTimer | undefined, GtaTimer | undefined>('gtaTimer', { defaultValue: undefined });
+  const [timer] = useReplicant<GtaTimer | undefined, GtaTimer | undefined>('gtaTimer', {
+    defaultValue: undefined,
+  });
 
   return (
     <DashboardThemeProvider>
@@ -16,8 +18,12 @@ const App = () => {
             <Typography variant="h3" gutterBottom>
               <b>{timer.time}</b>
             </Typography>
-            <Grid style={{ width: '100%' }} container spacing={0} justifyContent="space-between">
-              <Grid item xs={0}>
+            <Grid
+              style={{ width: '100%' }}
+              container
+              spacing={0}
+              sx={{ justifyContent: 'space-between' }}>
+              <Grid size="auto">
                 <Button
                   variant="contained"
                   onClick={() => {
@@ -31,7 +37,7 @@ const App = () => {
                   {timer.phase === 'running' ? 'Zapauzuj timer' : 'Rozpocznij timer'}
                 </Button>
               </Grid>
-              <Grid item xs={0}>
+              <Grid size="auto">
                 <Button
                   variant="contained"
                   onClick={() => {

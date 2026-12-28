@@ -3,11 +3,25 @@ import { useReplicant } from '@nodecg/react-hooks';
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { FormGroup, FormControlLabel, Switch, Stack, Container } from '@mui/material';
 export const App = () => {
-  const [enableBids = false, setEnableBids] = useReplicant<boolean, boolean>('omnibarEnableBids', { defaultValue: false });
-  const [enableMilestones = false, setEnableMilestones] = useReplicant<boolean, boolean>('omnibarEnableMilestones', { defaultValue: false });
-  const [enableNextRuns = false, setEnableNextRuns] = useReplicant<boolean, boolean>('omnibarEnableNextRuns', { defaultValue: false });
-  const [enablePrizes = false, setEnablePrizes] = useReplicant<boolean, boolean>('omnibarEnablePrizes', { defaultValue: false });
-  const [enableTotal = true, setEnableTotal] = useReplicant<boolean, boolean>('omnibarEnableTotal', { defaultValue: true });
+  const [enableBids = false, setEnableBids] = useReplicant<boolean, boolean>('omnibarEnableBids', {
+    defaultValue: false,
+  });
+  const [enableMilestones = false, setEnableMilestones] = useReplicant<boolean, boolean>(
+    'omnibarEnableMilestones',
+    { defaultValue: false },
+  );
+  const [enableNextRuns = false, setEnableNextRuns] = useReplicant<boolean, boolean>(
+    'omnibarEnableNextRuns',
+    { defaultValue: false },
+  );
+  const [enablePrizes = false, setEnablePrizes] = useReplicant<boolean, boolean>(
+    'omnibarEnablePrizes',
+    { defaultValue: false },
+  );
+  const [enableTotal = true, setEnableTotal] = useReplicant<boolean, boolean>(
+    'omnibarEnableTotal',
+    { defaultValue: true },
+  );
 
   return (
     <DashboardThemeProvider>

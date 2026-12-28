@@ -55,8 +55,13 @@ const Donations = styled.div`
 `;
 
 export const App = () => {
-  const [showDonationBar = true] = useReplicant<boolean, boolean>('showDonationBar', { defaultValue: true });
-  const [useTransparentBackgrounds = true] = useReplicant<boolean, boolean>('useTransparentBackgrounds', { defaultValue: true });
+  const [showDonationBar = true] = useReplicant<boolean, boolean>('showDonationBar', {
+    defaultValue: true,
+  });
+  const [useTransparentBackgrounds = true] = useReplicant<boolean, boolean>(
+    'useTransparentBackgrounds',
+    { defaultValue: true },
+  );
   const [logoAssets = []] = useReplicant<Asset[], Asset[]>('assets:logo', { defaultValue: [] });
 
   let logo = defaultLogo;

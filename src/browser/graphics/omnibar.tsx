@@ -27,7 +27,9 @@ function parseSearchParams(params: URLSearchParams) {
 export const Omnibar = () => {
   const params = useMemo(() => parseSearchParams(new URLSearchParams(window.location.search)), []);
   const { zoom } = params;
-  const [omnibarEnableTotal = true] = useReplicant<boolean, boolean>('omnibarEnableTotal', { defaultValue: true });
+  const [omnibarEnableTotal = true] = useReplicant<boolean, boolean>('omnibarEnableTotal', {
+    defaultValue: true,
+  });
   const suffix = omnibarEnableTotal ? <Total /> : <Clock />;
 
   return (

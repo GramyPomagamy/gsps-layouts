@@ -80,15 +80,13 @@ const MediaBoxDiv = styled.div`
 `;
 
 export const App = () => {
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
-  
-  const PlayerContainers = [
-  Player1Name,
-  Player2Name,
-  Player3Name,
-  Player4Name,
-  ];
-  
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>(
+    'runDataActiveRun',
+    { defaultValue: undefined, bundle: 'nodecg-speedcontrol' },
+  );
+
+  const PlayerContainers = [Player1Name, Player2Name, Player3Name, Player4Name];
+
   return (
     <ThemeProvider>
       <LayoutContainer>
@@ -97,10 +95,7 @@ export const App = () => {
           <Commentators />
           <Reader />
         </MediaBoxDiv>
-        <RelayPlayerGrid
-		  activeRun={activeRun}
-		  containers={PlayerContainers}
-		/> 
+        <RelayPlayerGrid activeRun={activeRun} containers={PlayerContainers} />
         <RunInfoDiv>
           <RunInfo fontSize={48} />
         </RunInfoDiv>

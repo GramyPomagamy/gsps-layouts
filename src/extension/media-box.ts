@@ -26,7 +26,7 @@ function showNextMediaBoxItem() {
     if (asset && asset.ext) {
       imageTimeout = setTimeout(
         showNextMediaBoxItem,
-        (logoCycles.value.find((cycle) => cycle.name === asset.name)?.cycle || 10) * 1000
+        (logoCycles.value.find((cycle) => cycle.name === asset.name)?.cycle || 10) * 1000,
       );
       currentMediaBoxItem.value = {
         asset: klona(asset),
@@ -50,7 +50,7 @@ function showNextBreakMediaBoxItem() {
     if (asset && asset.ext) {
       breakImageTimeout = setTimeout(
         showNextBreakMediaBoxItem,
-        (logoCyclesBreak.value.find((cycle) => cycle.name === asset.name)?.cycle || 10) * 1000
+        (logoCyclesBreak.value.find((cycle) => cycle.name === asset.name)?.cycle || 10) * 1000,
       );
       currentMediaBoxBreakItem.value = { asset: klona(asset) };
       return;

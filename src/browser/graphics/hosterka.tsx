@@ -63,7 +63,9 @@ const BidPanelContainer = styled.div`
 `;
 
 const BidPanel = () => {
-  const [currentBid = null] = useReplicant<Bid | null, Bid | null>('currentlyShownBid', { defaultValue: null });
+  const [currentBid = null] = useReplicant<Bid | null, Bid | null>('currentlyShownBid', {
+    defaultValue: null,
+  });
   const bidRef = useRef(null);
 
   return (
@@ -174,7 +176,9 @@ const PrizePanelContainer = styled.div`
 `;
 
 const PrizePanel = () => {
-  const [currentPrize = null] = useReplicant<Prize | null, Prize | null>('currentlyShownPrize', { defaultValue: null });
+  const [currentPrize = null] = useReplicant<Prize | null, Prize | null>('currentlyShownPrize', {
+    defaultValue: null,
+  });
   const prizeRef = useRef(null);
 
   return (
@@ -239,10 +243,16 @@ const PanelContainer = styled.div`
 `;
 
 const Hosterka = () => {
-  const [hosterka] = useReplicant<HosterkaType | undefined, HosterkaType | undefined>('hosterka', { defaultValue: undefined });
+  const [hosterka] = useReplicant<HosterkaType | undefined, HosterkaType | undefined>('hosterka', {
+    defaultValue: undefined,
+  });
   const [showNames, setShowNames] = useState(false);
-  const [showBidsPanel = false] = useReplicant<boolean, boolean>('showBidsPanel', { defaultValue: false });
-  const [showPrizePanel = false] = useReplicant<boolean, boolean>('showPrizePanel', { defaultValue: false });
+  const [showBidsPanel = false] = useReplicant<boolean, boolean>('showBidsPanel', {
+    defaultValue: false,
+  });
+  const [showPrizePanel = false] = useReplicant<boolean, boolean>('showPrizePanel', {
+    defaultValue: false,
+  });
   const namesRef = useRef(null);
 
   useListenFor('showNames', () => {

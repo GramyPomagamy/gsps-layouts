@@ -98,7 +98,7 @@ const Milestones = ({ onEnd }: { onEnd: () => void }) => {
             labelRef.current,
             { x: '-5px', duration: 1 },
             { x: '0px', duration: 1 },
-            'showLabel'
+            'showLabel',
           );
           tl.to(labelRef.current, { opacity: 1, duration: 1 }, 'showLabel');
 
@@ -127,7 +127,7 @@ const Milestones = ({ onEnd }: { onEnd: () => void }) => {
               x: '-5px',
               duration: 1,
             },
-            'hideLabel'
+            'hideLabel',
           );
         }, 200);
       });

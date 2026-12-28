@@ -149,8 +149,12 @@ export default async ({
 
       if (config.command === 'build') {
         const inputName = input.replace(/^\.\//, '');
+        const manifestPath =
+          typeof config.build.manifest === 'string'
+            ? config.build.manifest
+            : '.vite/manifest.json';
         const manifest: Manifest = JSON.parse(
-          fs.readFileSync(path.join(config.build.outDir, 'manifest.json'), 'utf-8')
+          fs.readFileSync(path.join(config.build.outDir, manifestPath), 'utf-8')
         );
         const entryChunk = manifest[inputName];
 

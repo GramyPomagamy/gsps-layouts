@@ -39,9 +39,17 @@ const Pronouns = styled.span`
 `;
 
 const Reader = () => {
-  const [reader] = useReplicant<ReaderType | undefined, ReaderType | undefined>('reader', { defaultValue: undefined });
-  const [mixerSignalLevels] = useReplicant<{ [key in Channel]: number } | undefined, { [key in Channel]: number } | undefined>('mixerSignalLevels', { defaultValue: undefined });
-  const [mixerThresholdLevels] = useReplicant<{ [key in Channel]: number } | undefined, { [key in Channel]: number } | undefined>('mixerThresholdLevels', { defaultValue: undefined });
+  const [reader] = useReplicant<ReaderType | undefined, ReaderType | undefined>('reader', {
+    defaultValue: undefined,
+  });
+  const [mixerSignalLevels] = useReplicant<
+    { [key in Channel]: number } | undefined,
+    { [key in Channel]: number } | undefined
+  >('mixerSignalLevels', { defaultValue: undefined });
+  const [mixerThresholdLevels] = useReplicant<
+    { [key in Channel]: number } | undefined,
+    { [key in Channel]: number } | undefined
+  >('mixerThresholdLevels', { defaultValue: undefined });
 
   return (
     <>

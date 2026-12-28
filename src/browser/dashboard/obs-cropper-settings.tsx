@@ -7,7 +7,9 @@ import { Button, Divider, Stack, TextField } from '@mui/material';
 import { ObsData } from 'src/types/generated';
 
 export const App = () => {
-  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', { defaultValue: undefined });
+  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', {
+    defaultValue: undefined,
+  });
   const [croppers, setCroppers] = useState<{ index: number; cropper: Cropper }[]>([]);
 
   useEffect(() => {
@@ -55,7 +57,7 @@ export const CropperSettings = ({ index, cropper }: CropperProps) => {
   }, [cropper]);
 
   return (
-    <Stack spacing={2} marginTop={1}>
+    <Stack spacing={2} sx={{ marginTop: 1 }}>
       <Divider />
       <TextField
         value={cropperName}

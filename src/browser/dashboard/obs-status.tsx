@@ -5,7 +5,9 @@ import { Typography } from '@mui/material';
 import { ObsData } from 'src/types/generated';
 
 export const App = () => {
-  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', { defaultValue: undefined });
+  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', {
+    defaultValue: undefined,
+  });
   return (
     <DashboardThemeProvider>
       {obsData && (

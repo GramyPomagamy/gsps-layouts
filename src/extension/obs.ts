@@ -17,7 +17,7 @@ const obsDataReplicant = nodecg.Replicant<ObsData>('obsData');
 const commentatorsReplicant = nodecg.Replicant<Commentators>('commentators');
 const activeRunReplicant = nodecg.Replicant<RunDataActiveRun>(
   'runDataActiveRun',
-  'nodecg-speedcontrol'
+  'nodecg-speedcontrol',
 );
 const playLongVideoReplicant = nodecg.Replicant<boolean>('playLongVideo');
 const videosCharity = nodecg.Replicant<Asset[]>('assets:videos-charity');
@@ -103,7 +103,7 @@ videosLong.on('change', (newValue, oldValue) => {
 function handleChangedVideos(
   newValue: Asset[] | undefined,
   oldValue: Asset[] | undefined,
-  shuffledVideos: Videos
+  shuffledVideos: Videos,
 ) {
   if (newValue !== undefined && oldValue !== undefined) {
     if (newValue!.length > oldValue!.length) {
@@ -335,7 +335,7 @@ function crop(cropInfo: { cropperIndex: number; windowInfo: WindowInfo }) {
         })
         .catch((error) => {
           log.error(
-            `Failed to fetch source ${cropperConfig!.sourceName} properties. Error: ${error}`
+            `Failed to fetch source ${cropperConfig!.sourceName} properties. Error: ${error}`,
           );
         });
     })
@@ -385,7 +385,7 @@ function crop4By3(cropperIndex: number) {
         })
         .catch((error) => {
           log.error(
-            `Failed to fetch source ${cropperConfig!.sourceName} properties. Error: ${error}`
+            `Failed to fetch source ${cropperConfig!.sourceName} properties. Error: ${error}`,
           );
         });
     })
@@ -447,7 +447,7 @@ async function refreshWindows(cropperIndex: number) {
 
   if (response.statusCode !== 200) {
     log.error(
-      `Could not get windows for ${cropperConfig!.name}, response code ${response.statusCode}`
+      `Could not get windows for ${cropperConfig!.name}, response code ${response.statusCode}`,
     );
     return;
   }
@@ -458,7 +458,7 @@ async function refreshWindows(cropperIndex: number) {
   } catch (e) {
     log.error(
       `Could not parse windows for ${cropperConfig!.name}, response not a valid JSON:\n\t`,
-      response.body
+      response.body,
     );
     return;
   }
@@ -676,11 +676,11 @@ nodecg.listenFor('crop4By3', crop4By3);
 nodecg.listenFor('resetCrop', resetCrop);
 nodecg.listenFor('addCropper', addCropper);
 nodecg.listenFor('modifyCropper', ({ cropperIndex, newCropper }) =>
-  modifyCropper(cropperIndex, newCropper)
+  modifyCropper(cropperIndex, newCropper),
 );
 nodecg.listenFor('removeCropper', removeCropper);
 nodecg.listenFor('toggleHostMute', toggleHostMute);
 nodecg.listenFor(
   'show-source',
-  async (data) => await showOnlySource(data.sceneName, data.sourceName)
+  async (data) => await showOnlySource(data.sceneName, data.sourceName),
 );

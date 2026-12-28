@@ -23,7 +23,10 @@ import { channels } from '../channels';
 import DeleteIcon from '@mui/icons-material/Delete';
 
 export const App = () => {
-  const [liveCommentatorList = [], setLiveCommentatorList] = useReplicant<Commentators, Commentators>('commentators', { defaultValue: [] });
+  const [liveCommentatorList = [], setLiveCommentatorList] = useReplicant<
+    Commentators,
+    Commentators
+  >('commentators', { defaultValue: [] });
   const [localCommentatorList, setLocalCommentatorList] = useState<Commentators>([]);
 
   useEffect(() => {
@@ -84,7 +87,7 @@ export const App = () => {
         {localCommentatorList.map((commentator, index) => (
           <div key={index}>
             <Grid container spacing={2} style={{ width: '100%', marginBottom: '25px' }}>
-              <Grid item xs={4.7}>
+              <Grid size={4.7}>
                 <TextField
                   variant="outlined"
                   value={commentator.name}
@@ -95,7 +98,7 @@ export const App = () => {
                   fullWidth
                 />
               </Grid>
-              <Grid item xs={3}>
+              <Grid size={3}>
                 <FormControl fullWidth>
                   <InputLabel id={`pronouns-select-label-${index}`}>Zaimki</InputLabel>
                   <Select
@@ -114,7 +117,7 @@ export const App = () => {
                   </Select>
                 </FormControl>
               </Grid>
-              <Grid item xs={3}>
+              <Grid size={3}>
                 <FormControl fullWidth>
                   <InputLabel id={`channel-select-label-${index}`}>Kanał</InputLabel>
                   <Select
@@ -123,22 +126,17 @@ export const App = () => {
                     value={commentator.channel}
                     label="Kanał"
                     onChange={(event: SelectChangeEvent) => {
-                      updateCommentatorChannel(
-                        index,
-                        event.target.value as Channel
-                      );
-                    }}
-                  >
+                      updateCommentatorChannel(index, event.target.value as Channel);
+                    }}>
                     {channels.map((channel) => (
                       <MenuItem key={channel.value} value={channel.value}>
                         <span
                           style={{
                             color: channel.color,
                             backgroundColor: channel.backgroundColor,
-                            padding: "2px 6px",
-                            borderRadius: "4px",
-                          }}
-                        >
+                            padding: '2px 6px',
+                            borderRadius: '4px',
+                          }}>
                           {channel.name}
                         </span>
                       </MenuItem>
@@ -146,7 +144,7 @@ export const App = () => {
                   </Select>
                 </FormControl>
               </Grid>
-              <Grid item xs={1}>
+              <Grid size={1}>
                 <Tooltip title="Usuń komentatora">
                   <Fab
                     color="primary"
@@ -174,9 +172,7 @@ export const App = () => {
         </Button>
         <Button
           variant="contained"
-          disabled={
-            liveCommentatorList === localCommentatorList
-          }
+          disabled={liveCommentatorList === localCommentatorList}
           onClick={() => {
             setLiveCommentatorList(localCommentatorList);
           }}>

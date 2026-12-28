@@ -11,7 +11,10 @@ const Game = styled.div`
 `;
 
 export const GameInfo = () => {
-  const [currentSplit = 'GTA III'] = useReplicant<GtaCurrentSplit, GtaCurrentSplit>('gtaCurrentSplit', { defaultValue: 'GTA III' });
+  const [currentSplit = 'GTA III'] = useReplicant<GtaCurrentSplit, GtaCurrentSplit>(
+    'gtaCurrentSplit',
+    { defaultValue: 'GTA III' },
+  );
   const [gameCompletion = ''] = useReplicant<string, string>('gtaCompletion', { defaultValue: '' });
 
   return (

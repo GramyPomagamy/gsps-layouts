@@ -17,12 +17,17 @@ import { render } from '../render';
 
 const App = () => {
   const [splits = []] = useReplicant<GtaSplits, GtaSplits>('gtaSplits', { defaultValue: [] });
-  const [timer] = useReplicant<GtaTimer | undefined, GtaTimer | undefined>('gtaTimer', { defaultValue: undefined });
-  const [currentSplit = 'GTA III'] = useReplicant<GtaCurrentSplit, GtaCurrentSplit>('gtaCurrentSplit', { defaultValue: 'GTA III' });
+  const [timer] = useReplicant<GtaTimer | undefined, GtaTimer | undefined>('gtaTimer', {
+    defaultValue: undefined,
+  });
+  const [currentSplit = 'GTA III'] = useReplicant<GtaCurrentSplit, GtaCurrentSplit>(
+    'gtaCurrentSplit',
+    { defaultValue: 'GTA III' },
+  );
 
   return (
     <DashboardThemeProvider>
-      <Typography variant="h4" textAlign="center" gutterBottom>
+      <Typography variant="h4" sx={{ textAlign: 'center' }} gutterBottom>
         Obecna gra: <b>{currentSplit}</b>
       </Typography>
       <TableContainer style={{ marginBottom: '15px' }} component={Paper}>
@@ -56,7 +61,7 @@ const App = () => {
 
       {timer && (
         <Grid container spacing={3}>
-          <Grid item xs={6}>
+          <Grid size={6}>
             <Button
               variant="contained"
               onClick={() => {
@@ -66,7 +71,7 @@ const App = () => {
               {currentSplit === 'GTA: San Andreas' ? 'Zakończ timer' : 'Następna gra'}
             </Button>
           </Grid>
-          <Grid item xs={6}>
+          <Grid size={6}>
             <Button
               variant="contained"
               onClick={() => {

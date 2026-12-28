@@ -4,7 +4,6 @@
 import * as events from 'events';
 
 // Packages
-import parseMilliseconds from 'parse-ms';
 import milliseconds from 'milliseconds';
 
 export interface ParsedTime {
@@ -77,7 +76,19 @@ const TimeUtils = {
    * @returns {ParsedTime} - An object representing each dimension of the time.
    */
   parseMs(milliseconds: number): ParsedTime {
-    return parseMilliseconds(milliseconds);
+    if (typeof milliseconds !== 'number') {
+      throw new TypeError('Expected a number');
+    }
+
+    const roundTowardsZero = milliseconds > 0 ? Math.floor : Math.ceil;
+
+    return {
+      days: roundTowardsZero(milliseconds / 86400000),
+      hours: roundTowardsZero(milliseconds / 3600000) % 24,
+      minutes: roundTowardsZero(milliseconds / 60000) % 60,
+      seconds: roundTowardsZero(milliseconds / 1000) % 60,
+      milliseconds: roundTowardsZero(milliseconds) % 1000,
+    };
   },
 
   /**

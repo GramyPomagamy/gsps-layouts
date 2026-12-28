@@ -18,8 +18,14 @@ import { Runner } from 'src/types/custom/runner';
 import { RunDataActiveRun } from 'speedcontrol/src/types';
 
 export const App = () => {
-  const [liveRunnerChannel = [], setliveRunnerChannel] = useReplicant<Runner[], Runner[]>('liveRunnerChannel', { defaultValue: [] });
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [liveRunnerChannel = [], setliveRunnerChannel] = useReplicant<Runner[], Runner[]>(
+    'liveRunnerChannel',
+    { defaultValue: [] },
+  );
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>(
+    'runDataActiveRun',
+    { defaultValue: undefined, bundle: 'nodecg-speedcontrol' },
+  );
 
   function getPlayersName() {
     return activeRun?.teams.flatMap((team) => team.players).map((player) => player.name);
@@ -60,7 +66,7 @@ export const App = () => {
         {liveRunnerChannel.map((runner, index) => (
           <div key={index}>
             <Grid container spacing={2} style={{ width: '100%', marginBottom: '25px' }}>
-              <Grid item xs={7}>
+              <Grid size={7}>
                 <TextField
                   variant="outlined"
                   value={runner.name}
@@ -69,7 +75,7 @@ export const App = () => {
                   disabled
                 />
               </Grid>
-              <Grid item xs={5}>
+              <Grid size={5}>
                 <FormControl fullWidth>
                   <InputLabel id={`channel-select-label-${index}`}>Kanał</InputLabel>
                   <Select

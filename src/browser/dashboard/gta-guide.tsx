@@ -4,7 +4,10 @@ import { FormControl, FormControlLabel, FormLabel, Radio, RadioGroup } from '@mu
 import { render } from '../render';
 
 const App = () => {
-  const [currentGuide = 'hoXyy', setCurrentGuide] = useReplicant<string, string>('gtaCurrentGuide', { defaultValue: 'hoXyy' });
+  const [currentGuide = 'hoXyy', setCurrentGuide] = useReplicant<string, string>(
+    'gtaCurrentGuide',
+    { defaultValue: 'hoXyy' },
+  );
   const guides = nodecg.bundleConfig.gtaTrilogy?.players;
 
   const handlePlayerChange = (event: React.ChangeEvent<HTMLInputElement>) => {

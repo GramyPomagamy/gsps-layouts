@@ -51,7 +51,7 @@ const NextRunContainer = styled.div`
 const Category = styled.div`
   font-size: 26px;
   font-weight: 450;
-`
+`;
 
 const Players = styled.div`
   font-size: 26px;
@@ -59,7 +59,10 @@ const Players = styled.div`
 `;
 
 const NextRun = () => {
-  const [currentRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [currentRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>(
+    'runDataActiveRun',
+    { defaultValue: undefined, bundle: 'nodecg-speedcontrol' },
+  );
 
   return (
     <>
@@ -67,7 +70,7 @@ const NextRun = () => {
         <NextRunComponentContainer className="shadow">
           <NextRunLabel>NASTĘPNIE</NextRunLabel>
           <NextRunContainer className="shadow">
-            {currentRun.game && <span style={{maxWidth: '80%'}}>{currentRun.game}</span>}
+            {currentRun.game && <span style={{ maxWidth: '80%' }}>{currentRun.game}</span>}
             {currentRun.estimate && <span>EST: {currentRun.estimate}</span>}
           </NextRunContainer>
           {currentRun.category && <Category>{currentRun.category}</Category>}

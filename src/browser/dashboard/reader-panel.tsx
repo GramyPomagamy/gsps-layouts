@@ -52,7 +52,9 @@ dayjs.extend(timezone);
 dayjs.extend(localizedFormat);
 
 export const Total = () => {
-  const [total] = useReplicant<TotalType | undefined, TotalType | undefined>('total', { defaultValue: undefined });
+  const [total] = useReplicant<TotalType | undefined, TotalType | undefined>('total', {
+    defaultValue: undefined,
+  });
 
   return (
     <Paper sx={{ textAlign: 'center', padding: '5px' }}>
@@ -62,8 +64,14 @@ export const Total = () => {
 };
 
 export const RunStatus = () => {
-  const [currentRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
-  const [timer] = useReplicant<Timer | undefined, Timer | undefined>('timer', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [currentRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>(
+    'runDataActiveRun',
+    { defaultValue: undefined, bundle: 'nodecg-speedcontrol' },
+  );
+  const [timer] = useReplicant<Timer | undefined, Timer | undefined>('timer', {
+    defaultValue: undefined,
+    bundle: 'nodecg-speedcontrol',
+  });
 
   const formatPlayers = (team: RunDataTeam) => {
     return team.players.map((player) => player.name).join(', ');
@@ -113,8 +121,12 @@ export const RunStatus = () => {
 };
 
 export const Milestones = () => {
-  const [milestones = []] = useReplicant<MilestonesType, MilestonesType>('milestones', { defaultValue: [] });
-  const [total] = useReplicant<TotalType | undefined, TotalType | undefined>('total', { defaultValue: undefined });
+  const [milestones = []] = useReplicant<MilestonesType, MilestonesType>('milestones', {
+    defaultValue: [],
+  });
+  const [total] = useReplicant<TotalType | undefined, TotalType | undefined>('total', {
+    defaultValue: undefined,
+  });
 
   return (
     <Paper sx={{ height: '582px', width: '510px', display: 'flex', flexDirection: 'column' }}>
@@ -129,9 +141,7 @@ export const Milestones = () => {
           }}>
           CELE
         </h3>
-        <div
-          id="milestones"
-          style={{ paddingRight: '5px', height: '535px', overflow: 'auto'}}>
+        <div id="milestones" style={{ paddingRight: '5px', height: '535px', overflow: 'auto' }}>
           <div id="open-milestones">
             {total && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
@@ -139,15 +149,15 @@ export const Milestones = () => {
                   return (
                     <>
                       {total.raw! < milestone.amount && (
-                          <>
-                            <Milestone
-                              key={milestone.name}
-                              milestone={milestone}
-                              met={total.raw! >= milestone.amount}
-                              total={total.raw!}
-                            />
-                          </>
-                        )}
+                        <>
+                          <Milestone
+                            key={milestone.name}
+                            milestone={milestone}
+                            met={total.raw! >= milestone.amount}
+                            total={total.raw!}
+                          />
+                        </>
+                      )}
                     </>
                   );
                 })}
@@ -161,15 +171,15 @@ export const Milestones = () => {
                   return (
                     <>
                       {total.raw! >= milestone.amount && (
-                          <>
-                            <Milestone
-                              key={milestone.name}
-                              milestone={milestone}
-                              met={total.raw! >= milestone.amount}
-                              total={total.raw!}
-                            />
-                          </>
-                        )}
+                        <>
+                          <Milestone
+                            key={milestone.name}
+                            milestone={milestone}
+                            met={total.raw! >= milestone.amount}
+                            total={total.raw!}
+                          />
+                        </>
+                      )}
                     </>
                   );
                 })}
@@ -214,12 +224,22 @@ const Milestone = ({
 };
 
 const Reader = () => {
-  const [reader, setReader] = useReplicant<ReaderType | undefined, ReaderType | undefined>('reader', { defaultValue: undefined });
+  const [reader, setReader] = useReplicant<ReaderType | undefined, ReaderType | undefined>(
+    'reader',
+    { defaultValue: undefined },
+  );
   const [readerName, setReaderName] = useState('');
   const [readerPronouns, setReaderPronouns] = useState<Pronouns>('');
-  const [readerAlert = false] = useReplicant<boolean, boolean>('readerAlert', { defaultValue: false });
-  const [hostMuteStatus = false] = useReplicant<boolean, boolean>('hostMuteStatus', { defaultValue: false });
-  const [twitchCommercialTimer] = useReplicant<TwitchCommercialTimer | undefined, TwitchCommercialTimer | undefined>('twitchCommercialTimer', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [readerAlert = false] = useReplicant<boolean, boolean>('readerAlert', {
+    defaultValue: false,
+  });
+  const [hostMuteStatus = false] = useReplicant<boolean, boolean>('hostMuteStatus', {
+    defaultValue: false,
+  });
+  const [twitchCommercialTimer] = useReplicant<
+    TwitchCommercialTimer | undefined,
+    TwitchCommercialTimer | undefined
+  >('twitchCommercialTimer', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
 
   useEffect(() => {
     if (typeof reader === 'undefined') return;
@@ -241,7 +261,7 @@ const Reader = () => {
           )}
         </Typography>
         <Grid container spacing={2} style={{ width: '100%', marginBottom: '10px' }}>
-          <Grid item xs={7}>
+          <Grid size={7}>
             <TextField
               variant="outlined"
               value={readerName}
@@ -252,7 +272,7 @@ const Reader = () => {
               fullWidth
             />
           </Grid>
-          <Grid item xs={5}>
+          <Grid size={5}>
             <FormControl fullWidth>
               <InputLabel id="pronouns-select-label">Zaimki</InputLabel>
               <Select
@@ -291,25 +311,32 @@ const Reader = () => {
             <>Daj runnerowi znać, że chcesz coś powiedzieć</>
           )}
         </Button>
-        <div style={{display: "flex", alignItems: "center"}}>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
           <Button
             variant="contained"
-            style={{flexGrow: 1}}
+            style={{ flexGrow: 1 }}
             onClick={() => {
               nodecg.sendMessage('toggleHostMute');
             }}
             // status == isMuted (please rename status in the future because it's ambiguous)
-            >
-            {hostMuteStatus ? (<>Włącz</>) : (<>Wyłącz</>)}
-            {' '}mikrofon na przerwie
+          >
+            {hostMuteStatus ? <>Włącz</> : <>Wyłącz</>} mikrofon na przerwie
             {twitchCommercialTimer && twitchCommercialTimer.secondsRemaining > 0 ? (
               <> (Reklamy: {twitchCommercialTimer.secondsRemaining} s)</>
             ) : (
               <></>
             )}
           </Button>
-          <div style={{display: "flex", alignItems: "center", paddingLeft: "5px"}}>
-            {hostMuteStatus ? (<><CiMicrophoneOff size={32} color={"red"} /></>) : (<><CiMicrophoneOn color={"green"} size={32} /></>)}
+          <div style={{ display: 'flex', alignItems: 'center', paddingLeft: '5px' }}>
+            {hostMuteStatus ? (
+              <>
+                <CiMicrophoneOff size={32} color={'red'} />
+              </>
+            ) : (
+              <>
+                <CiMicrophoneOn color={'green'} size={32} />
+              </>
+            )}
           </div>
         </div>
       </Stack>
@@ -319,10 +346,12 @@ const Reader = () => {
 
 export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
   const [bids = []] = useReplicant<BidsType, BidsType>('allBids', { defaultValue: [] });
-  const [completedBids = [], setCompletedBids] = useReplicant<number[], number[]>('completedBids', { defaultValue: [] });
+  const [completedBids = [], setCompletedBids] = useReplicant<number[], number[]>('completedBids', {
+    defaultValue: [],
+  });
   const [updating, setUpdating] = useState(false);
   const [timeLeft, setTimeLeft] = useState(20);
-  const refreshTimer = useRef<NodeJS.Timeout>();
+  const refreshTimer = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const toggleBidCompleted = (bidId: number) => {
     const currentCompleted = completedBids ?? [];
@@ -382,9 +411,11 @@ export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
         }}>
         LICYTACJE
       </h3>
-      <div id="refreshCountdown" style={{display: "flex", width: "100%"}}>
-        <div >
-          <Tooltip title="Odśwież ręcznie" style={{height: "50px", width: "50px", marginRight: "5px"}}>
+      <div id="refreshCountdown" style={{ display: 'flex', width: '100%' }}>
+        <div>
+          <Tooltip
+            title="Odśwież ręcznie"
+            style={{ height: '50px', width: '50px', marginRight: '5px' }}>
             <Button
               disabled={updating}
               onClick={() => {
@@ -398,16 +429,14 @@ export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
           </Tooltip>
         </div>
         {updating ? (
-          <div style={{flexGrow: 1}}>
+          <div style={{ flexGrow: 1 }}>
             <LinearProgress />
             <p>Odświeżam...</p>
           </div>
         ) : (
-          <div style={{flexGrow: 1}}>
+          <div style={{ flexGrow: 1 }}>
             <LinearProgress variant="determinate" value={(timeLeft / 20) * 100} />
-            <p>
-            Odświeżam za {timeLeft} sekund...
-            </p>
+            <p>Odświeżam za {timeLeft} sekund...</p>
           </div>
         )}
       </div>
@@ -423,7 +452,7 @@ export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
         <div id="open-bids" style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
           {bids.map((bid: Bid) => {
             const isCompleted = completedBids?.includes(bid.id) ?? false;
-            if (!isCompleted){
+            if (!isCompleted) {
               return bid.type === 'challenge' ? (
                 <BidGoal
                   bid={bid}
@@ -448,7 +477,7 @@ export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
         <div id="closed-bids" style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
           {bids.map((bid: Bid) => {
             const isCompleted = completedBids?.includes(bid.id) ?? false;
-            if (isCompleted){
+            if (isCompleted) {
               return bid.type === 'challenge' ? (
                 <BidGoal
                   bid={bid}
@@ -475,7 +504,17 @@ export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
   );
 };
 
-const BidGoal = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isCompleted: boolean; onToggle?: () => void; canComplete: boolean; }) => {
+const BidGoal = ({
+  bid,
+  isCompleted,
+  onToggle,
+  canComplete,
+}: {
+  bid: Bid;
+  isCompleted: boolean;
+  onToggle?: () => void;
+  canComplete: boolean;
+}) => {
   function etaUntil(bid: Bid) {
     return bid.runStartTime
       ? dayjs
@@ -499,7 +538,11 @@ const BidGoal = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isComp
       style={{
         border: '1px solid white',
         borderRadius: '4px',
-        backgroundColor: isCompleted ? 'rgba(85, 170, 85, 0.7)' : bid.state === 'CLOSED' ? 'rgba(255, 204, 0, 0.7)' : '#484a48',
+        backgroundColor: isCompleted
+          ? 'rgba(85, 170, 85, 0.7)'
+          : bid.state === 'CLOSED'
+            ? 'rgba(255, 204, 0, 0.7)'
+            : '#484a48',
         textAlign: 'center',
         display: 'flex',
         flexDirection: 'column',
@@ -524,7 +567,7 @@ const BidGoal = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isComp
         {bid.rawTotal} zł / {bid.rawGoal} zł{' '}
         {bid.state != 'CLOSED' && <>(pozostało {(bid.rawGoal! - bid.rawTotal).toFixed(0)} zł)</>}
       </p>
-      {canComplete ?
+      {canComplete ? (
         <FormControlLabel
           control={
             <Checkbox
@@ -535,13 +578,25 @@ const BidGoal = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isComp
           }
           label="Ukończono"
           sx={{ justifyContent: 'center', marginTop: '5px' }}
-        /> : <></>
-      }
+        />
+      ) : (
+        <></>
+      )}
     </div>
   );
 };
 
-const BidWar = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isCompleted: boolean; onToggle: () => void; canComplete: boolean; }) => {
+const BidWar = ({
+  bid,
+  isCompleted,
+  onToggle,
+  canComplete,
+}: {
+  bid: Bid;
+  isCompleted: boolean;
+  onToggle: () => void;
+  canComplete: boolean;
+}) => {
   function etaUntil(bid: Bid) {
     return bid.runStartTime
       ? dayjs
@@ -565,7 +620,11 @@ const BidWar = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isCompl
       style={{
         border: '1px solid white',
         borderRadius: '4px',
-        backgroundColor: isCompleted ? 'rgba(85, 170, 85, 0.7)' : bid.state === 'CLOSED' ? 'rgba(255, 204, 0, 0.7)' : '#484a48',
+        backgroundColor: isCompleted
+          ? 'rgba(85, 170, 85, 0.7)'
+          : bid.state === 'CLOSED'
+            ? 'rgba(255, 204, 0, 0.7)'
+            : '#484a48',
         textAlign: 'center',
         display: 'flex',
         flexDirection: 'column',
@@ -596,7 +655,7 @@ const BidWar = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isCompl
           );
         })}
       </div>
-      { canComplete ?
+      {canComplete ? (
         <FormControlLabel
           control={
             <Checkbox
@@ -608,19 +667,24 @@ const BidWar = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isCompl
           label="Ukończono"
           sx={{ justifyContent: 'center', marginTop: '5px' }}
         />
-        : <></>
-      }
+      ) : (
+        <></>
+      )}
     </div>
   );
 };
 
 const Donations = () => {
-  const [donationsToRead = []] = useReplicant<DonationsToRead, DonationsToRead>('donationsToRead', { defaultValue: [] });
-  const [donationsToAccept = 0] = useReplicant<number, number>('donationsToAccept', { defaultValue: 0 });
+  const [donationsToRead = []] = useReplicant<DonationsToRead, DonationsToRead>('donationsToRead', {
+    defaultValue: [],
+  });
+  const [donationsToAccept = 0] = useReplicant<number, number>('donationsToAccept', {
+    defaultValue: 0,
+  });
   const [bidsToAccept = 0] = useReplicant<number, number>('bidsToAccept', { defaultValue: 0 });
   const [updating, setUpdating] = useState(false);
   const [timeLeft, setTimeLeft] = useState(10);
-  const refreshTimer = useRef<NodeJS.Timeout>();
+  const refreshTimer = useRef<NodeJS.Timeout | undefined>(undefined);
 
   useListenFor('donationsToRead:updating', () => {
     clearInterval(refreshTimer.current);
@@ -671,9 +735,11 @@ const Donations = () => {
         }}>
         DONACJE DO PRZECZYTANIA {donationsToRead.length > 0 ? `(${donationsToRead.length})` : ''}
       </h3>
-      <div id="refreshCountdown" style={{display: "flex", width: "100%"}}>
-        <div >
-          <Tooltip title="Odśwież ręcznie" style={{height: "50px", width: "50px", marginRight: "5px"}}>
+      <div id="refreshCountdown" style={{ display: 'flex', width: '100%' }}>
+        <div>
+          <Tooltip
+            title="Odśwież ręcznie"
+            style={{ height: '50px', width: '50px', marginRight: '5px' }}>
             <Button
               disabled={updating}
               onClick={() => {
@@ -687,16 +753,14 @@ const Donations = () => {
           </Tooltip>
         </div>
         {updating ? (
-          <div style={{flexGrow: 1}}>
+          <div style={{ flexGrow: 1 }}>
             <LinearProgress />
             <p>Odświeżam...</p>
           </div>
         ) : (
-          <div style={{flexGrow: 1}}>
+          <div style={{ flexGrow: 1 }}>
             <LinearProgress variant="determinate" value={(timeLeft / 10) * 100} />
-            <p>
-            Odświeżam za {timeLeft} sekund...
-            </p>
+            <p>Odświeżam za {timeLeft} sekund...</p>
           </div>
         )}
       </div>
@@ -818,7 +882,8 @@ const Donation = ({
                 );
               })}
             </>
-          )) || ''}
+          )) ||
+            ''}
           <Button
             sx={{ width: '100%' }}
             variant="contained"
@@ -849,7 +914,7 @@ const ReaderPanel = () => {
           }}>
           <div id="left" style={{ display: 'flex', gap: '10px', flexDirection: 'column' }}>
             <Reader />
-            <Bids canComplete={true}/>
+            <Bids canComplete={true} />
           </div>
           <div id="middle" style={{ display: 'flex', gap: '10px', flexDirection: 'column' }}>
             <Total />

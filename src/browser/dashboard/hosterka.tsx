@@ -21,7 +21,10 @@ import { Host, Pronouns } from 'src/types/custom';
 import { pronouns as pronounsMap } from '../pronouns';
 
 const Hosterka = () => {
-  const [hosterka, setHosterka] = useReplicant<HosterkaType | undefined, HosterkaType | undefined>('hosterka', { defaultValue: undefined });
+  const [hosterka, setHosterka] = useReplicant<HosterkaType | undefined, HosterkaType | undefined>(
+    'hosterka',
+    { defaultValue: undefined },
+  );
   const [hostL, sethostL] = useState<Host>({ name: '', pronouns: '' });
   const [hostR, sethostR] = useState<Host>({ name: '', pronouns: '' });
   const [currentlyShowingNames, setCurrentlyShowingNames] = useState(false);
@@ -50,7 +53,7 @@ const Hosterka = () => {
               <b>Lewy nick</b>
             </Typography>
             <Grid container spacing={2} style={{ width: '100%', marginBottom: '25px' }}>
-              <Grid item xs={7}>
+              <Grid size={7}>
                 <TextField
                   variant="outlined"
                   value={hostL.name}
@@ -61,7 +64,7 @@ const Hosterka = () => {
                   fullWidth
                 />
               </Grid>
-              <Grid item xs={5}>
+              <Grid size={5}>
                 <FormControl fullWidth>
                   <InputLabel id="pronouns-select-label">Zaimki</InputLabel>
                   <Select
@@ -88,7 +91,7 @@ const Hosterka = () => {
               <b>Prawy nick</b>
             </Typography>
             <Grid container spacing={2} style={{ width: '100%', marginBottom: '25px' }}>
-              <Grid item xs={7}>
+              <Grid size={7}>
                 <TextField
                   variant="outlined"
                   value={hostR.name}
@@ -99,7 +102,7 @@ const Hosterka = () => {
                   fullWidth
                 />
               </Grid>
-              <Grid item xs={5}>
+              <Grid size={5}>
                 <FormControl fullWidth>
                   <InputLabel id="pronouns-select-label">Zaimki</InputLabel>
                   <Select
@@ -129,7 +132,7 @@ const Hosterka = () => {
             Zapisz zmiany
           </Button>
           <Grid container style={{ width: '100%' }}>
-            <Grid item xs={6}>
+            <Grid size={6}>
               <Button
                 sx={{ width: '98.5%' }}
                 variant="contained"
@@ -140,7 +143,7 @@ const Hosterka = () => {
                 Pokaż nicki
               </Button>
             </Grid>
-            <Grid item xs={6}>
+            <Grid size={6}>
               <Button
                 sx={{ width: '98.5%', marginLeft: '3px' }}
                 variant="contained"

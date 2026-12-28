@@ -2,6 +2,7 @@ import { TransitionGroup, CSSTransition } from 'react-transition-group';
 import { ReadDonations } from 'src/types/generated';
 import styled from 'styled-components';
 import { useReplicant } from '@nodecg/react-hooks';
+import { useRef } from 'react';
 import { plnFormatter } from 'src/utils/format-pln';
 
 const getDonationColors = (amount: number) => {
@@ -39,26 +40,33 @@ const DonationEl = styled.span<{ amount: number }>`
 
 type DonationType = { id: number; name: string; amount: number };
 
-const Donation = ({ donation }: { donation: DonationType }) => {
+const Donation = ({ donation, ...transitionProps }: { donation: DonationType; in?: boolean }) => {
+  const donationRef = useRef<HTMLSpanElement>(null);
+
   return (
-    <DonationEl amount={donation.amount}>
-      {donation.name} - {plnFormatter.format(donation.amount)}
-    </DonationEl>
+    <CSSTransition
+      {...transitionProps}
+      nodeRef={donationRef}
+      timeout={1000}
+      classNames="slide-in-bottom"
+      appear>
+      <DonationEl ref={donationRef} amount={donation.amount}>
+        {donation.name} - {plnFormatter.format(donation.amount)}
+      </DonationEl>
+    </CSSTransition>
   );
 };
 
 const DonationBar = () => {
-  const [readDonations = []] = useReplicant<ReadDonations, ReadDonations>('readDonations', { defaultValue: [] });
+  const [readDonations = []] = useReplicant<ReadDonations, ReadDonations>('readDonations', {
+    defaultValue: [],
+  });
 
   return (
     <DonationBarContainer>
       <TransitionGroup component={null}>
         {readDonations.map((donation) => {
-          return (
-            <CSSTransition key={donation.id} timeout={1000} classNames="slide-in-bottom" appear in>
-              <Donation donation={donation} />
-            </CSSTransition>
-          );
+          return <Donation key={donation.id} donation={donation} />;
         })}
       </TransitionGroup>
     </DonationBarContainer>
