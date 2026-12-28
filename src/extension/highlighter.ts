@@ -1,70 +1,23 @@
 import { get } from './util/nodecg';
-import { GoogleSpreadsheet } from 'google-spreadsheet';
 import { TaggedLogger } from './util/tagged-logger';
 import { USER_AGENT } from './util/user-agent';
 import io from 'socket.io-client';
-import { ObsData } from 'src/types/generated';
-import { RunDataActiveRun, Timer } from 'speedcontrol/src/types';
 
 const nodecg = get();
-const obsDataReplicant = nodecg.Replicant<ObsData>('obsData');
-const timerReplicant = nodecg.Replicant<Timer>('timer', 'nodecg-speedcontrol');
-const activeRunReplicant = nodecg.Replicant<RunDataActiveRun>(
-  'runDataActiveRun',
-  'nodecg-speedcontrol'
-);
 const config = nodecg.bundleConfig.highlighter;
-let sheets: GoogleSpreadsheet;
-
-if (config.enabled) {
-  sheets = new GoogleSpreadsheet(config.spreadsheetId);
-  sheets.loadInfo();
-  sheets.useServiceAccountAuth({
-    client_email: config.service_email!,
-    private_key: config.private_key!,
-  });
-}
 
 const log = new TaggedLogger('highlighter');
 
-function makeHighlight() {
-  if (config.enabled) {
-    const sheet = sheets.sheetsByTitle['Raw'];
-    const timestamp = formatTime(Date.now());
-    const timer = timerReplicant.value!.time;
-    const run = getCurrentGame();
-    const scene = obsDataReplicant.value!.scene;
-
-    try {
-      sheet!.addRow([timestamp, run, timer, scene || 'Brak sceny']).then(() => {
-        log.info('Highlight wykonany poprawnie');
-      });
-    } catch (err) {
-      log.error(`Błąd przy dodawaniu danych do arkusza: ${err}`);
-    }
-  } else {
+function makeHighlight(source: 'manual' | 'remote') {
+  if (!config.enabled) {
     log.error('Robienie highlightów jest obecnie wyłączone w konfiguracji');
+    return;
   }
+
+  nodecg.sendMessage('highlightMarked', { source });
 }
 
-function getCurrentGame() {
-  let run = 'Brak ustawionej gry';
-  if (activeRunReplicant.value!.game) {
-    run = activeRunReplicant.value!.game;
-  }
-  if (activeRunReplicant.value!.category) {
-    run += ' ' + activeRunReplicant.value!.category;
-  }
-  return run;
-}
-
-function formatTime(timestamp: number) {
-  const raw = new Date(timestamp);
-  const formatted = raw.toISOString();
-  return formatted;
-}
-
-nodecg.listenFor('makeHighlight', makeHighlight);
+nodecg.listenFor('makeHighlight', () => makeHighlight('manual'));
 
 if (config.remote && config.remote.enabled) {
   const socket = io(config.remote.url!, {
@@ -90,6 +43,6 @@ if (config.remote && config.remote.enabled) {
   });
 
   socket.on('highlight', () => {
-    makeHighlight();
+    makeHighlight('remote');
   });
 }

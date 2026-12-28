@@ -70,18 +70,6 @@
           "type": "boolean",
           "default": false
         },
-        "spreadsheetId": {
-          "type": "string",
-          "default": ""
-        },
-        "service_email": {
-          "type": "string",
-          "default": ""
-        },
-        "private_key": {
-          "type": "string",
-          "default": ""
-        },
         "remote": {
           "type": "object",
           "properties": {
