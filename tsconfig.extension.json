@@ -3,7 +3,7 @@
   "compilerOptions": {
     "rootDir": "src",
     "outDir": ".",
-    "target": "ES2016",
+    "target": "ES2022",
     "moduleResolution": "Node",
     "module": "CommonJS",
     "esModuleInterop": true,

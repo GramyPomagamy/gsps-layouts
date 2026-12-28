@@ -10,7 +10,7 @@ _Te grafiki są stworzone do użycia z [NodeCG](https://nodecg.dev); jeśli nie 
 
 ### Instalacja
 
-Będziesz potrzebować [Node.js](https://nodejs.org) (przetestowane z wersją 18.x LTS i 22.x LTS) i [git](https://git-scm.com/), aby zainstalować ten zestaw grafik.
+Będziesz potrzebować [Node.js](https://nodejs.org) (przetestowane z wersją 22.x LTS) i [git](https://git-scm.com/), aby zainstalować ten zestaw grafik.
 
 Sklonuj główną gałąź z submodułami, zainstaluj zależności i zbuduj kod:
 
@@ -55,7 +55,7 @@ _This is a bundle for [NodeCG](https://nodecg.dev); if you do not understand wha
 
 ### Installation
 
-You will need [Node.js](https://nodejs.org) (18.x LTS and 22.x LTS tested) and [git](https://git-scm.com/) installed to install these graphics.
+You will need [Node.js](https://nodejs.org) (tested with 22.x LTS) and [git](https://git-scm.com/) installed to install these graphics.
 
 Clone the main branch of this repository with it's submodules, install the dependencies and build the code:
 

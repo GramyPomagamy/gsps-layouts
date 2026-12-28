@@ -12,6 +12,9 @@
   },
   "license": "MIT",
   "author": "GramyPomagamy",
+  "engines": {
+    "node": ">=22.11.0"
+  },
   "contributors": [
     "hoxi",
     "florczakraf"
