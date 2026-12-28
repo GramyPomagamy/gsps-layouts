@@ -1,4 +1,4 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import styled from 'styled-components';
 import { Timer as TimerType } from 'speedcontrol/src/types/schemas/timer';
 import { RunDataActiveRun } from 'speedcontrol/src/types/schemas';
@@ -34,12 +34,8 @@ const Estimate = styled.span`
 `;
 
 export const Timer = ({ fontSize }: { fontSize: number }) => {
-  const [timer] = useReplicant<TimerType | undefined>('timer', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined>('runDataActiveRun', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
+  const [timer] = useReplicant<TimerType | undefined, TimerType | undefined>('timer', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
   return (
     <>
       {timer && (

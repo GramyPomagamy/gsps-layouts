@@ -1,6 +1,6 @@
 import { Reader as ReaderType } from 'src/types/generated';
 import styled from 'styled-components';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { Channel } from 'src/types/custom';
 
 const ReaderContainer = styled.div`
@@ -39,15 +39,9 @@ const Pronouns = styled.span`
 `;
 
 const Reader = () => {
-  const [reader] = useReplicant<ReaderType | undefined>('reader', undefined);
-  const [mixerSignalLevels] = useReplicant<{ [key in Channel]: number } | undefined>(
-    'mixerSignalLevels',
-    undefined
-  );
-  const [mixerThresholdLevels] = useReplicant<{ [key in Channel]: number } | undefined>(
-    'mixerThresholdLevels',
-    undefined
-  );
+  const [reader] = useReplicant<ReaderType | undefined, ReaderType | undefined>('reader', { defaultValue: undefined });
+  const [mixerSignalLevels] = useReplicant<{ [key in Channel]: number } | undefined, { [key in Channel]: number } | undefined>('mixerSignalLevels', { defaultValue: undefined });
+  const [mixerThresholdLevels] = useReplicant<{ [key in Channel]: number } | undefined, { [key in Channel]: number } | undefined>('mixerThresholdLevels', { defaultValue: undefined });
 
   return (
     <>

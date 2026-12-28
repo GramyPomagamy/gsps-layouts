@@ -5,7 +5,7 @@ import transparentBg from './img/gradient_transparent.png';
 import styled from 'styled-components';
 import Song from './components/przerwa/song';
 import { useRef } from 'react';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { Countdown, CountdownRunning } from 'src/types/generated';
 import ThemeProvider from './components/theme-provider';
 import { Asset } from 'src/types/custom';
@@ -42,10 +42,10 @@ const Logo = styled.img`
 `;
 
 export const Odliczanie = () => {
-  const [countdown] = useReplicant<Countdown | undefined>('countdown', undefined);
-  const [countdownRunning] = useReplicant<CountdownRunning>('countdownRunning', false);
-  const [useTransparentBackgrounds] = useReplicant<boolean>('useTransparentBackgrounds', true);
-  const [logoAssets] = useReplicant<Asset[]>('assets:logo', []);
+  const [countdown] = useReplicant<Countdown | undefined, Countdown | undefined>('countdown', { defaultValue: undefined });
+  const [countdownRunning = false] = useReplicant<CountdownRunning, CountdownRunning>('countdownRunning', { defaultValue: false });
+  const [useTransparentBackgrounds = true] = useReplicant<boolean, boolean>('useTransparentBackgrounds', { defaultValue: true });
+  const [logoAssets = []] = useReplicant<Asset[], Asset[]>('assets:logo', { defaultValue: [] });
   const countdownRef = useRef(null);
 
   let logo = defaultLogo;

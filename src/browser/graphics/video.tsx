@@ -1,7 +1,7 @@
 import styled from 'styled-components';
 import mainBg from './img/layouts/video.png';
 import { render } from '../render';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { RunDataActiveRun } from 'speedcontrol/src/types/schemas';
 import { formatPlayers } from '../format-players';
 import ThemeProvider from './components/theme-provider';
@@ -59,9 +59,7 @@ const Players = styled.div`
 `;
 
 const NextRun = () => {
-  const [currentRun] = useReplicant<RunDataActiveRun | undefined>('runDataActiveRun', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
+  const [currentRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
 
   return (
     <>

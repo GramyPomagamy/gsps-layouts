@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 
 const Main = styled.div`
   display: flex;
@@ -37,8 +37,8 @@ const GuideContainer = styled.div`
 `;
 
 export const PlayerInfo = () => {
-  const [currentPlayer] = useReplicant<string>('gtaCurrentPlayer', '');
-  const [currentGuide] = useReplicant<string>('gtaCurrentGuide', '');
+  const [currentPlayer = ''] = useReplicant<string, string>('gtaCurrentPlayer', { defaultValue: '' });
+  const [currentGuide = ''] = useReplicant<string, string>('gtaCurrentGuide', { defaultValue: '' });
   return (
     <Main>
       <Player>

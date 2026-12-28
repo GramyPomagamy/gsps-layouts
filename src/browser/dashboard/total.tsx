@@ -1,4 +1,4 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { render } from '../render';
 import {
@@ -15,11 +15,8 @@ import {
 import { AutoUpdateTotal, Total } from 'src/types/generated';
 
 export const App = () => {
-  const [total] = useReplicant<Total | undefined>('total', undefined);
-  const [autoUpdateTotal, setAutoUpdateTotal] = useReplicant<AutoUpdateTotal>(
-    'autoUpdateTotal',
-    false
-  );
+  const [total] = useReplicant<Total | undefined, Total | undefined>('total', { defaultValue: undefined });
+  const [autoUpdateTotal = false, setAutoUpdateTotal] = useReplicant<AutoUpdateTotal, AutoUpdateTotal>('autoUpdateTotal', { defaultValue: false });
 
   return (
     <DashboardThemeProvider>

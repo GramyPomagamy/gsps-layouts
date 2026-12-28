@@ -3,19 +3,19 @@ import { render } from '../render';
 import { Button, Container, Paper, Stack } from '@mui/material';
 import { Bids, Milestones, Total } from './reader-panel';
 import { useEffect, useState } from 'react';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { Bid, Prize } from 'src/types/custom';
 import { Countdown as CountdownType } from 'src/types/generated';
 
 export const BidPrizePanel = () => {
-  const [currentBid] = useReplicant<Bid | null>('currentlyShownBid', null);
-  const [currentPrize] = useReplicant<Prize | null>('currentlyShownPrize', null);
+  const [currentBid = null] = useReplicant<Bid | null, Bid | null>('currentlyShownBid', { defaultValue: null });
+  const [currentPrize = null] = useReplicant<Prize | null, Prize | null>('currentlyShownPrize', { defaultValue: null });
   const [shownItemOnPanel, setShownItemOnPanel] = useState<{
     type: 'bid' | 'prize';
     data: Bid | Prize;
   } | null>(null);
-  const [showPrizePanel] = useReplicant<boolean>('showPrizePanel', false);
-  const [showBidPanel] = useReplicant<boolean>('showBidsPanel', false);
+  const [showPrizePanel = false] = useReplicant<boolean, boolean>('showPrizePanel', { defaultValue: false });
+  const [showBidPanel = false] = useReplicant<boolean, boolean>('showBidsPanel', { defaultValue: false });
 
   useEffect(() => {
     if (!currentBid) return;
@@ -84,8 +84,8 @@ export const BidPrizePanel = () => {
 };
 
 const Countdown = () => {
-  const [hostCountdown] = useReplicant<CountdownType | undefined>('hostCountdown', undefined);
-  const [hostCountdownRunning] = useReplicant<boolean>('hostCountdownRunning', false);
+  const [hostCountdown] = useReplicant<CountdownType | undefined, CountdownType | undefined>('hostCountdown', { defaultValue: undefined });
+  const [hostCountdownRunning = false] = useReplicant<boolean, boolean>('hostCountdownRunning', { defaultValue: false });
 
   function countdownStyles() {
     const underLimitColor = '#357C3C';

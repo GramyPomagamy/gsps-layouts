@@ -1,6 +1,6 @@
 import { RunDataPlayer } from 'speedcontrol/src/types';
 import styled from 'styled-components';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { SwitchTransition, CSSTransition } from 'react-transition-group';
 import { useRef } from 'react';
 import { FaTwitch } from 'react-icons/fa';
@@ -68,17 +68,11 @@ const Flag = styled.img<{ country: string }>`
 `;
 
 const Nameplate = ({ player }: { player: RunDataPlayer }) => {
-  const [nameCycle] = useReplicant<NameCycle>('nameCycle', 0);
-  const [runnersChannel] = useReplicant<Runner[]>('liveRunnerChannel', [], { defaultValue: [] });
+  const [nameCycle = 0] = useReplicant<NameCycle, NameCycle>('nameCycle', { defaultValue: 0 });
+  const [runnersChannel = []] = useReplicant<Runner[], Runner[]>('liveRunnerChannel', { defaultValue: [] });
   const nameRef = useRef(null);
-  const [mixerSignalLevels] = useReplicant<{ [key in Channel]: number } | undefined>(
-    'mixerSignalLevels',
-    undefined
-  );
-  const [mixerThresholdLevels] = useReplicant<{ [key in Channel]: number } | undefined>(
-    'mixerThresholdLevels',
-    undefined
-  );
+  const [mixerSignalLevels] = useReplicant<{ [key in Channel]: number } | undefined, { [key in Channel]: number } | undefined>('mixerSignalLevels', { defaultValue: undefined });
+  const [mixerThresholdLevels] = useReplicant<{ [key in Channel]: number } | undefined, { [key in Channel]: number } | undefined>('mixerThresholdLevels', { defaultValue: undefined });
 
   return (
     <NameplateContainer

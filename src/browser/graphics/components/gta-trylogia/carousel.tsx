@@ -1,4 +1,4 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { MediaBoxItem } from '../../../../types/custom/mediaBoxItem';
 import styled from 'styled-components';
 import React, { useEffect } from 'react';
@@ -27,9 +27,9 @@ const Image = styled.img`
 `;
 
 export const Carousel = () => {
-  const [mediaBoxItem] = useReplicant<MediaBoxItem | undefined>('mediaBoxItem', undefined);
-  const [splitsTimer] = useReplicant<number>('gtaSplitsTimer', 0);
-  const [mediaTimer] = useReplicant<number>('gtaMediaTimer', 0);
+  const [mediaBoxItem] = useReplicant<MediaBoxItem | undefined, MediaBoxItem | undefined>('mediaBoxItem', { defaultValue: undefined });
+  const [splitsTimer = 0] = useReplicant<number, number>('gtaSplitsTimer', { defaultValue: 0 });
+  const [mediaTimer = 0] = useReplicant<number, number>('gtaMediaTimer', { defaultValue: 0 });
   const [running, setRunning] = React.useState(true);
   const [state, setState] = React.useState(true);
 

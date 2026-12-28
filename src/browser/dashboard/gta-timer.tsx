@@ -1,11 +1,11 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { createRoot } from 'react-dom/client';
 import { Button, Grid, Typography } from '@mui/material';
 import { GtaTimer } from '../../types/generated';
 
 const App = () => {
-  const [timer] = useReplicant<GtaTimer | undefined>('gtaTimer', undefined);
+  const [timer] = useReplicant<GtaTimer | undefined, GtaTimer | undefined>('gtaTimer', { defaultValue: undefined });
 
   return (
     <DashboardThemeProvider>

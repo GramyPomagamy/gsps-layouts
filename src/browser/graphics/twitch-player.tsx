@@ -2,7 +2,7 @@ import { render } from '../render';
 import ThemeProvider from './components/theme-provider';
 import { useEffect, useMemo, useState } from 'react';
 import { TwitchStream } from './components/twitch-player/TwitchStream';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { PlayerStreams } from 'src/types/generated';
 
 function getPlayerInfo(params: URLSearchParams) {
@@ -15,7 +15,7 @@ function getPlayerInfo(params: URLSearchParams) {
 export const TwitchPlayer = () => {
   const params = useMemo(() => getPlayerInfo(new URLSearchParams(window.location.search)), []);
   const { width, height, playerSlot } = params;
-  const [playerStreams] = useReplicant<PlayerStreams | undefined>('playerStreams', undefined);
+  const [playerStreams] = useReplicant<PlayerStreams | undefined, PlayerStreams | undefined>('playerStreams', { defaultValue: undefined });
   const [channel, setChannel] = useState('');
 
   useEffect(() => {

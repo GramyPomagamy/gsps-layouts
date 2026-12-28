@@ -12,7 +12,7 @@ import ThemeProvider from './components/theme-provider';
 import BreakTicker from './components/przerwa/ticker';
 import Total from './components/przerwa/total';
 import DonationBar from './components/donation-bar';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { Asset } from 'src/types/custom';
 
 const LayoutContainer = styled.div<{ useTransparentBackgrounds: boolean }>`
@@ -55,9 +55,9 @@ const Donations = styled.div`
 `;
 
 export const App = () => {
-  const [showDonationBar] = useReplicant<boolean>('showDonationBar', true);
-  const [useTransparentBackgrounds] = useReplicant<boolean>('useTransparentBackgrounds', true);
-  const [logoAssets] = useReplicant<Asset[]>('assets:logo', []);
+  const [showDonationBar = true] = useReplicant<boolean, boolean>('showDonationBar', { defaultValue: true });
+  const [useTransparentBackgrounds = true] = useReplicant<boolean, boolean>('useTransparentBackgrounds', { defaultValue: true });
+  const [logoAssets = []] = useReplicant<Asset[], Asset[]>('assets:logo', { defaultValue: [] });
 
   let logo = defaultLogo;
 

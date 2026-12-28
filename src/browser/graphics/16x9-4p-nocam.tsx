@@ -7,7 +7,7 @@ import MediaBox from './components/media-box';
 import Nameplate from './components/nameplate';
 import Reader from './components/reader';
 import Commentators from './components/commentators';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { RunDataActiveRun, Timer as TimerType } from 'speedcontrol/src/types/schemas';
 import { useEffect, useState } from 'react';
 import ThemeProvider from './components/theme-provider';
@@ -115,12 +115,8 @@ const MediaBoxDiv = styled.div`
 `;
 
 export const App = () => {
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined>('runDataActiveRun', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
-  const [timer] = useReplicant<TimerType | undefined>('timer', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [timer] = useReplicant<TimerType | undefined, TimerType | undefined>('timer', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
   const [placements, setPlacements] = useState<
     {
       place: number;

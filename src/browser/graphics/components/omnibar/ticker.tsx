@@ -5,7 +5,7 @@ import Bids from './ticker/bids';
 import Prizes from './ticker/prizes';
 import Milestones from './ticker/milestones';
 import { useEffect, useState } from 'react';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 
 const TickerContainer = styled.div`
   flex: 1;
@@ -17,11 +17,11 @@ const TickerContainer = styled.div`
 const Ticker = () => {
   const [currentElement, setCurrentElement] = useState<React.JSX.Element | undefined>(undefined);
   const [timestamp, setTimestamp] = useState(Date.now());
-  const [omnibarTextReplicant] = useReplicant<string[]>('omnibarTextList', []);
-  const [omnibarEnableBids] = useReplicant<boolean>('omnibarEnableBids', false);
-  const [omnibarEnableMilestones] = useReplicant<boolean>('omnibarEnableMilestones', false);
-  const [omnibarEnableNextRuns] = useReplicant<boolean>('omnibarEnableNextRuns', false);
-  const [omnibarEnablePrizes] = useReplicant<boolean>('omnibarEnablePrizes', false);
+  const [omnibarTextReplicant = []] = useReplicant<string[], string[]>('omnibarTextList', { defaultValue: [] });
+  const [omnibarEnableBids = false] = useReplicant<boolean, boolean>('omnibarEnableBids', { defaultValue: false });
+  const [omnibarEnableMilestones = false] = useReplicant<boolean, boolean>('omnibarEnableMilestones', { defaultValue: false });
+  const [omnibarEnableNextRuns = false] = useReplicant<boolean, boolean>('omnibarEnableNextRuns', { defaultValue: false });
+  const [omnibarEnablePrizes = false] = useReplicant<boolean, boolean>('omnibarEnablePrizes', { defaultValue: false });
 
   let currentComponentIndex = 0;
   let messageTypes: JSX.Element[] = [];

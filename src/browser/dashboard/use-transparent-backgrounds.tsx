@@ -1,13 +1,10 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { Checkbox, FormControlLabel, FormGroup } from '@mui/material';
 import { render } from '../render';
 
 const App = () => {
-  const [useTransparentBackgrounds, setUseTransparentBackgrounds] = useReplicant<boolean>(
-    'useTransparentBackgrounds',
-    true
-  );
+  const [useTransparentBackgrounds = true, setUseTransparentBackgrounds] = useReplicant<boolean, boolean>('useTransparentBackgrounds', { defaultValue: true });
 
   return (
     <DashboardThemeProvider>

@@ -1,6 +1,6 @@
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { render } from '../render';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { ObsData, WindowInfo } from '../../types/generated';
 import { useEffect, useState } from 'react';
 import { Autocomplete, Button, Container, Stack, TextField, Typography } from '@mui/material';
@@ -8,7 +8,7 @@ import { Autocomplete, Button, Container, Stack, TextField, Typography } from '@
 type Cropper = { index: number; windows: WindowInfo[]; name: string };
 
 export const App = () => {
-  const [obsData] = useReplicant<ObsData | undefined>('obsData', undefined);
+  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', { defaultValue: undefined });
   const [croppers, setCroppers] = useState<Cropper[]>([]);
 
   useEffect(() => {

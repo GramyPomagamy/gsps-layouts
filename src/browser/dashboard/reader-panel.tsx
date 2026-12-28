@@ -1,6 +1,6 @@
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { render } from '../render';
-import { useListenFor, useReplicant } from 'use-nodecg';
+import { useListenFor, useReplicant } from '@nodecg/react-hooks';
 import {
   Accordion,
   AccordionDetails,
@@ -52,7 +52,7 @@ dayjs.extend(timezone);
 dayjs.extend(localizedFormat);
 
 export const Total = () => {
-  const [total] = useReplicant<TotalType | undefined>('total', undefined);
+  const [total] = useReplicant<TotalType | undefined, TotalType | undefined>('total', { defaultValue: undefined });
 
   return (
     <Paper sx={{ textAlign: 'center', padding: '5px' }}>
@@ -62,12 +62,8 @@ export const Total = () => {
 };
 
 export const RunStatus = () => {
-  const [currentRun] = useReplicant<RunDataActiveRun | undefined>('runDataActiveRun', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
-  const [timer] = useReplicant<Timer | undefined>('timer', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
+  const [currentRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [timer] = useReplicant<Timer | undefined, Timer | undefined>('timer', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
 
   const formatPlayers = (team: RunDataTeam) => {
     return team.players.map((player) => player.name).join(', ');
@@ -117,8 +113,8 @@ export const RunStatus = () => {
 };
 
 export const Milestones = () => {
-  const [milestones] = useReplicant<MilestonesType>('milestones', []);
-  const [total] = useReplicant<TotalType | undefined>('total', undefined);
+  const [milestones = []] = useReplicant<MilestonesType, MilestonesType>('milestones', { defaultValue: [] });
+  const [total] = useReplicant<TotalType | undefined, TotalType | undefined>('total', { defaultValue: undefined });
 
   return (
     <Paper sx={{ height: '582px', width: '510px', display: 'flex', flexDirection: 'column' }}>
@@ -218,16 +214,12 @@ const Milestone = ({
 };
 
 const Reader = () => {
-  const [reader, setReader] = useReplicant<ReaderType | undefined>('reader', undefined);
+  const [reader, setReader] = useReplicant<ReaderType | undefined, ReaderType | undefined>('reader', { defaultValue: undefined });
   const [readerName, setReaderName] = useState('');
   const [readerPronouns, setReaderPronouns] = useState<Pronouns>('');
-  const [readerAlert] = useReplicant<boolean>('readerAlert', false);
-  const [hostMuteStatus] = useReplicant<boolean>('hostMuteStatus', false);
-  const [twitchCommercialTimer] = useReplicant<TwitchCommercialTimer | undefined>(
-    'twitchCommercialTimer',
-    undefined,
-    { namespace: 'nodecg-speedcontrol' }
-  );
+  const [readerAlert = false] = useReplicant<boolean, boolean>('readerAlert', { defaultValue: false });
+  const [hostMuteStatus = false] = useReplicant<boolean, boolean>('hostMuteStatus', { defaultValue: false });
+  const [twitchCommercialTimer] = useReplicant<TwitchCommercialTimer | undefined, TwitchCommercialTimer | undefined>('twitchCommercialTimer', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
 
   useEffect(() => {
     if (typeof reader === 'undefined') return;
@@ -326,8 +318,8 @@ const Reader = () => {
 };
 
 export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
-  const [bids] = useReplicant<BidsType>('allBids', []);
-  const [completedBids, setCompletedBids] = useReplicant<number[]>('completedBids', []);
+  const [bids = []] = useReplicant<BidsType, BidsType>('allBids', { defaultValue: [] });
+  const [completedBids = [], setCompletedBids] = useReplicant<number[], number[]>('completedBids', { defaultValue: [] });
   const [updating, setUpdating] = useState(false);
   const [timeLeft, setTimeLeft] = useState(20);
   const refreshTimer = useRef<NodeJS.Timeout>();
@@ -623,9 +615,9 @@ const BidWar = ({ bid, isCompleted, onToggle, canComplete }: { bid: Bid; isCompl
 };
 
 const Donations = () => {
-  const [donationsToRead] = useReplicant<DonationsToRead>('donationsToRead', []);
-  const [donationsToAccept] = useReplicant<number>('donationsToAccept', 0);
-  const [bidsToAccept] = useReplicant<number>('bidsToAccept', 0);
+  const [donationsToRead = []] = useReplicant<DonationsToRead, DonationsToRead>('donationsToRead', { defaultValue: [] });
+  const [donationsToAccept = 0] = useReplicant<number, number>('donationsToAccept', { defaultValue: 0 });
+  const [bidsToAccept = 0] = useReplicant<number, number>('bidsToAccept', { defaultValue: 0 });
   const [updating, setUpdating] = useState(false);
   const [timeLeft, setTimeLeft] = useState(10);
   const refreshTimer = useRef<NodeJS.Timeout>();
@@ -748,7 +740,7 @@ const Donation = ({
     }[];
   };
 }) => {
-  const [bids] = useReplicant<BidsType>('allBids', []);
+  const [bids = []] = useReplicant<BidsType, BidsType>('allBids', { defaultValue: [] });
 
   const donationDataToSend = { id: donation.id, name: donation.name, amount: donation.amount };
 

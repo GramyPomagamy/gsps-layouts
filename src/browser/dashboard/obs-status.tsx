@@ -1,11 +1,11 @@
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { render } from '../render';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { Typography } from '@mui/material';
 import { ObsData } from 'src/types/generated';
 
 export const App = () => {
-  const [obsData] = useReplicant<ObsData | undefined>('obsData', undefined);
+  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', { defaultValue: undefined });
   return (
     <DashboardThemeProvider>
       {obsData && (

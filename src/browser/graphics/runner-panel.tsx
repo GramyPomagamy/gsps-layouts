@@ -2,7 +2,7 @@ import { styled } from 'styled-components';
 import { render } from '../render';
 import ThemeProvider from './components/theme-provider';
 import Timer from './components/timer';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { DonationsToRead, Reader } from 'src/types/generated';
 import { klona as clone } from 'klona/json';
 
@@ -26,9 +26,9 @@ const DonationsContainer = styled.div`
 `;
 
 const App = () => {
-  const [readerAlert] = useReplicant<boolean>('readerAlert', false);
-  const [donationsToRead] = useReplicant<DonationsToRead>('donationsToRead', []);
-  const [reader] = useReplicant<Reader | undefined>('reader', undefined);
+  const [readerAlert = false] = useReplicant<boolean, boolean>('readerAlert', { defaultValue: false });
+  const [donationsToRead = []] = useReplicant<DonationsToRead, DonationsToRead>('donationsToRead', { defaultValue: [] });
+  const [reader] = useReplicant<Reader | undefined, Reader | undefined>('reader', { defaultValue: undefined });
 
   const topDonationAmount = () => {
     if (donationsToRead.length) {

@@ -1,13 +1,13 @@
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { render } from '../render';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { Button, Stack } from '@mui/material';
 import { ObsData } from 'src/types/generated';
 
 const intermissionSceneName = nodecg.bundleConfig.obs.scenes?.intermission;
 
 export const App = () => {
-  const [obsData] = useReplicant<ObsData | undefined>('obsData', undefined);
+  const [obsData] = useReplicant<ObsData | undefined, ObsData | undefined>('obsData', { defaultValue: undefined });
   return (
     <DashboardThemeProvider>
       {obsData && (

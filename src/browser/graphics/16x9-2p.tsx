@@ -8,7 +8,7 @@ import MediaBox from './components/media-box';
 import Nameplate from './components/nameplate';
 import Reader from './components/reader';
 import Commentators from './components/commentators';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { RunDataActiveRun, Timer as TimerType } from 'speedcontrol/src/types/schemas';
 import { Fragment, useEffect, useState } from 'react';
 import ThemeProvider from './components/theme-provider';
@@ -71,13 +71,9 @@ const Team2FinishTime = styled.div`
 `;
 
 export const App = () => {
-  const [activeRun] = useReplicant<RunDataActiveRun | undefined>('runDataActiveRun', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
-  const [showDonationBar] = useReplicant<boolean>('showDonationBar', true);
-  const [timer] = useReplicant<TimerType | undefined>('timer', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
+  const [activeRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [showDonationBar = true] = useReplicant<boolean, boolean>('showDonationBar', { defaultValue: true });
+  const [timer] = useReplicant<TimerType | undefined, TimerType | undefined>('timer', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
   const [placements, setPlacements] = useState<
     {
       place: number;

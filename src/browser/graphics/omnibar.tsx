@@ -4,7 +4,7 @@ import Ticker from './components/omnibar/ticker';
 import Total from './components/omnibar/total';
 import Clock from './components/clock';
 import ThemeProvider from './components/theme-provider';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { useMemo } from 'react';
 
 const OmnibarContainer = styled.div<{ zoom: number }>`
@@ -27,7 +27,7 @@ function parseSearchParams(params: URLSearchParams) {
 export const Omnibar = () => {
   const params = useMemo(() => parseSearchParams(new URLSearchParams(window.location.search)), []);
   const { zoom } = params;
-  const [omnibarEnableTotal] = useReplicant<boolean>('omnibarEnableTotal', true);
+  const [omnibarEnableTotal = true] = useReplicant<boolean, boolean>('omnibarEnableTotal', { defaultValue: true });
   const suffix = omnibarEnableTotal ? <Total /> : <Clock />;
 
   return (

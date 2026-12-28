@@ -21,7 +21,13 @@
     "isolatedModules": true,
     "baseUrl": ".",
     "paths": {
-      "speedcontrol/*": ["./bundles/nodecg-speedcontrol/*"]
+      "speedcontrol/*": ["./bundles/nodecg-speedcontrol/*"],
+      // @nodecg/types 2.8 only exposes its public typings through the "exports" map,
+      // which the extension's Node module resolution does not understand.
+      "@nodecg/types": ["./node_modules/@nodecg/types/types/index.d.ts"],
+      "@nodecg/types/client/api/api.client": [
+        "./node_modules/@nodecg/types/dist/dts/client/api/api.client.d.ts"
+      ]
     }
   }
 }

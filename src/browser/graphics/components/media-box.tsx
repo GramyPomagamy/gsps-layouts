@@ -1,4 +1,4 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { MediaBoxItem } from '../../../types/custom';
 import styled from 'styled-components';
 import { useRef } from 'react';
@@ -35,11 +35,8 @@ const MediaBox = ({
   useBreakItem?: boolean;
   useFullHeight?: boolean;
 }) => {
-  const [mediaBoxItem] = useReplicant<MediaBoxItem | undefined>('mediaBoxItem', undefined);
-  const [breakMediaBoxItem] = useReplicant<MediaBoxItem | undefined>(
-    'mediaBoxItemBreak',
-    undefined
-  );
+  const [mediaBoxItem] = useReplicant<MediaBoxItem | undefined, MediaBoxItem | undefined>('mediaBoxItem', { defaultValue: undefined });
+  const [breakMediaBoxItem] = useReplicant<MediaBoxItem | undefined, MediaBoxItem | undefined>('mediaBoxItemBreak', { defaultValue: undefined });
   const mediaBoxRef = useRef(null);
 
   if (useBreakItem) {

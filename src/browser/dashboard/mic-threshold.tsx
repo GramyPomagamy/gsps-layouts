@@ -1,5 +1,5 @@
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import React, { useEffect, useState, useRef } from 'react';
 import { Box, Slider, Typography } from '@mui/material';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
@@ -25,18 +25,23 @@ const channelNameToId = Object.entries(channelIdToName).reduce((acc, [id, name])
 }, {} as Record<string, string>);
 
 export const MicThreshold = () => {
-  const [mixerThresholdLevels, setMixerThresholdLevels] = useReplicant<{
-    [key in keyof typeof channelNameToId]: number;
-  }>(
-    'mixerThresholdLevels',
-    Object.keys(channelNameToId).reduce(
+  const [mixerThresholdLevels = Object.keys(channelNameToId).reduce(
       (acc, name) => {
         acc[name] = -30;
         return acc;
       },
       { '': +Infinity } as Record<string, number>
-    )
-  );
+    ), setMixerThresholdLevels] = useReplicant<{
+    [key in keyof typeof channelNameToId]: number;
+  }, {
+    [key in keyof typeof channelNameToId]: number;
+  }>('mixerThresholdLevels', { defaultValue: Object.keys(channelNameToId).reduce(
+      (acc, name) => {
+        acc[name] = -30;
+        return acc;
+      },
+      { '': +Infinity } as Record<string, number>
+    ) });
 
   const [localThresholdLevels, setLocalThresholdLevels] = useState<{
     [key in keyof typeof channelNameToId]: number;

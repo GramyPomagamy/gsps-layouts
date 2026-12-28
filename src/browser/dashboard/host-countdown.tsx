@@ -1,4 +1,4 @@
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { createRoot } from 'react-dom/client';
 import { Button, Grid, TextField } from '@mui/material';
@@ -6,8 +6,8 @@ import { useEffect, useState } from 'react';
 import { Countdown, CountdownRunning } from 'src/types/generated';
 
 export const App = () => {
-  const [countdown] = useReplicant<Countdown | undefined>('hostCountdown', undefined);
-  const [countdownRunning] = useReplicant<CountdownRunning>('hostCountdownRunning', false);
+  const [countdown] = useReplicant<Countdown | undefined, Countdown | undefined>('hostCountdown', { defaultValue: undefined });
+  const [countdownRunning = false] = useReplicant<CountdownRunning, CountdownRunning>('hostCountdownRunning', { defaultValue: false });
   const [countdownText, setCountdownText] = useState('10:00');
 
   useEffect(() => {

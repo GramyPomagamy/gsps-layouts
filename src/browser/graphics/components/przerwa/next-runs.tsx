@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { useReplicant } from 'use-nodecg';
+import { useReplicant } from '@nodecg/react-hooks';
 import { Fragment, useEffect, useState } from 'react';
 import {
   type RunDataArray,
@@ -38,12 +38,8 @@ const UpcomingRuns = styled.div`
 `;
 
 export const NextRuns = () => {
-  const [currentRun] = useReplicant<RunDataActiveRun | undefined>('runDataActiveRun', undefined, {
-    namespace: 'nodecg-speedcontrol',
-  });
-  const [runs] = useReplicant<RunDataArray>('runDataArray', [], {
-    namespace: 'nodecg-speedcontrol',
-  });
+  const [currentRun] = useReplicant<RunDataActiveRun | undefined, RunDataActiveRun | undefined>('runDataActiveRun', { defaultValue: undefined, bundle: 'nodecg-speedcontrol' });
+  const [runs = []] = useReplicant<RunDataArray, RunDataArray>('runDataArray', { defaultValue: [], bundle: 'nodecg-speedcontrol' });
   const [upcomingRuns, setUpcomingRuns] = useState<RunData[]>([]);
 
   useEffect(() => {
