@@ -2,7 +2,7 @@ import { DashboardThemeProvider } from './components/DashboardThemeProvider';
 import { useReplicant } from '@nodecg/react-hooks';
 import React, { useEffect, useState, useRef } from 'react';
 import { Box, Slider, Typography } from '@mui/material';
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
+import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlineOutlined';
 import SyncIcon from '@mui/icons-material/Sync';
 import { render } from '../render';
 
@@ -139,12 +139,15 @@ export const MicThreshold = () => {
     <DashboardThemeProvider>
       <Box
         ref={scrollContainerRef}
-        display="grid"
-        gridTemplateColumns="70px 1fr 70px"
-        gap={2}
-        rowGap={1}
-        alignItems="center"
-        sx={{ maxWidth: '100vw', margin: '5px auto' }}>
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: '70px 1fr 70px',
+          gap: 2,
+          rowGap: 1,
+          alignItems: 'center',
+          maxWidth: '100vw',
+          margin: '5px auto',
+        }}>
         {Object.entries(localThresholdLevels).map(([key, value]) => {
           if (key.length !== 0) {
             return (
@@ -191,8 +194,8 @@ export const MicThreshold = () => {
           }
         })}
         <Box
-          gridColumn="span 3"
           sx={{
+            gridColumn: 'span 3',
             mt: 1,
             display: 'flex',
             justifyContent: 'center',

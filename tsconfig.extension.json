@@ -4,8 +4,8 @@
     "rootDir": "src",
     "outDir": ".",
     "target": "ES2022",
-    "moduleResolution": "Node",
-    "module": "CommonJS",
+    "moduleResolution": "Node16",
+    "module": "Node16",
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true

@@ -148,7 +148,9 @@ const Bids = ({ onEnd }: { onEnd: () => void }) => {
               return (
                 <Chevron
                   key={bid.id}
-                  ref={(el: HTMLSpanElement | null) => (chevronsRef.current[index] = el!)}>
+                  ref={(el: HTMLSpanElement | null) => {
+                    chevronsRef.current[index] = el!;
+                  }}>
                   ►
                 </Chevron>
               );
@@ -164,7 +166,9 @@ const Bids = ({ onEnd }: { onEnd: () => void }) => {
                 <div
                   className="bid"
                   style={{ opacity: 0 }}
-                  ref={(el) => (bidsRef.current[index] = el!)}
+                  ref={(el) => {
+                    bidsRef.current[index] = el!;
+                  }}
                   key={bid.id}>
                   <BidWar bid={bid} />
                 </div>
@@ -174,7 +178,9 @@ const Bids = ({ onEnd }: { onEnd: () => void }) => {
                 <div
                   className="bid"
                   style={{ opacity: 0 }}
-                  ref={(el) => (bidsRef.current[index] = el!)}
+                  ref={(el) => {
+                    bidsRef.current[index] = el!;
+                  }}
                   key={bid.id}>
                   <BidGoal bid={bid} />
                 </div>

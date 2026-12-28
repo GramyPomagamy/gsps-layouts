@@ -45,7 +45,7 @@ export const App = () => {
           )}
         </Typography>
         <Grid container spacing={2} style={{ width: '100%', marginBottom: '25px' }}>
-          <Grid item xs={7}>
+          <Grid size={7}>
             <TextField
               variant="outlined"
               value={readerName}
@@ -56,7 +56,7 @@ export const App = () => {
               fullWidth
             />
           </Grid>
-          <Grid item xs={5}>
+          <Grid size={5}>
             <FormControl fullWidth>
               <InputLabel id="pronouns-select-label">Zaimki</InputLabel>
               <Select

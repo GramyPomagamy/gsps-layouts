@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type JSX } from 'react';
 import GenericMessage from '../omnibar/ticker/generic-message';
 import Milestones from '../omnibar/ticker/milestones';
 import Clock from '../clock';

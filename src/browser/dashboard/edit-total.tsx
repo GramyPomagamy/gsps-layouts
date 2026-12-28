@@ -19,7 +19,7 @@ export const App = () => {
             }}
           />
           <Grid container spacing={2}>
-            <Grid item xs={5}>
+            <Grid size={5}>
               <Button
                 variant="contained"
                 color="success"
@@ -31,7 +31,7 @@ export const App = () => {
                 Zapisz
               </Button>
             </Grid>
-            <Grid item xs={5}>
+            <Grid size={5}>
               <Button
                 variant="contained"
                 color="error"

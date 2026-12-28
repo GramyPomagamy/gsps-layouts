@@ -66,7 +66,7 @@ export const App = () => {
         {liveRunnerChannel.map((runner, index) => (
           <div key={index}>
             <Grid container spacing={2} style={{ width: '100%', marginBottom: '25px' }}>
-              <Grid item xs={7}>
+              <Grid size={7}>
                 <TextField
                   variant="outlined"
                   value={runner.name}
@@ -75,7 +75,7 @@ export const App = () => {
                   disabled
                 />
               </Grid>
-              <Grid item xs={5}>
+              <Grid size={5}>
                 <FormControl fullWidth>
                   <InputLabel id={`channel-select-label-${index}`}>Kanał</InputLabel>
                   <Select

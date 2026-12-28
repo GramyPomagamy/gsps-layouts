@@ -19,8 +19,8 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
-    "baseUrl": ".",
     "paths": {
+      "src/*": ["./src/*"],
       "speedcontrol/*": ["./bundles/nodecg-speedcontrol/*"],
       // @nodecg/types 2.8 only exposes its public typings through the "exports" map,
       // which the extension's Node module resolution does not understand.

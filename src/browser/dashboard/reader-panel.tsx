@@ -261,7 +261,7 @@ const Reader = () => {
           )}
         </Typography>
         <Grid container spacing={2} style={{ width: '100%', marginBottom: '10px' }}>
-          <Grid item xs={7}>
+          <Grid size={7}>
             <TextField
               variant="outlined"
               value={readerName}
@@ -272,7 +272,7 @@ const Reader = () => {
               fullWidth
             />
           </Grid>
-          <Grid item xs={5}>
+          <Grid size={5}>
             <FormControl fullWidth>
               <InputLabel id="pronouns-select-label">Zaimki</InputLabel>
               <Select
@@ -351,7 +351,7 @@ export const Bids = ({ canComplete = true }: { canComplete: boolean }) => {
   });
   const [updating, setUpdating] = useState(false);
   const [timeLeft, setTimeLeft] = useState(20);
-  const refreshTimer = useRef<NodeJS.Timeout>();
+  const refreshTimer = useRef<NodeJS.Timeout | undefined>(undefined);
 
   const toggleBidCompleted = (bidId: number) => {
     const currentCompleted = completedBids ?? [];
@@ -684,7 +684,7 @@ const Donations = () => {
   const [bidsToAccept = 0] = useReplicant<number, number>('bidsToAccept', { defaultValue: 0 });
   const [updating, setUpdating] = useState(false);
   const [timeLeft, setTimeLeft] = useState(10);
-  const refreshTimer = useRef<NodeJS.Timeout>();
+  const refreshTimer = useRef<NodeJS.Timeout | undefined>(undefined);
 
   useListenFor('donationsToRead:updating', () => {
     clearInterval(refreshTimer.current);

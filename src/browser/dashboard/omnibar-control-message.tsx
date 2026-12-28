@@ -43,7 +43,7 @@ export const App = () => {
         {localOmnibarTextList.map((omnibarText, index) => (
           <div key={index}>
             <Grid container spacing={1} style={{ width: '100%', marginBottom: '25px' }}>
-              <Grid item xs={11}>
+              <Grid size={11}>
                 <TextField
                   variant="outlined"
                   value={omnibarText}
@@ -54,7 +54,7 @@ export const App = () => {
                   fullWidth
                 />
               </Grid>
-              <Grid item xs={1}>
+              <Grid size={1}>
                 <Tooltip title="Usuń Tekst na omnibarze">
                   <Fab
                     color="primary"

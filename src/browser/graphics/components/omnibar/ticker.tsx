@@ -4,7 +4,7 @@ import NextRuns from './ticker/next-runs';
 import Bids from './ticker/bids';
 import Prizes from './ticker/prizes';
 import Milestones from './ticker/milestones';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type JSX } from 'react';
 import { useReplicant } from '@nodecg/react-hooks';
 
 const TickerContainer = styled.div`

@@ -87,7 +87,7 @@ export const App = () => {
         {localCommentatorList.map((commentator, index) => (
           <div key={index}>
             <Grid container spacing={2} style={{ width: '100%', marginBottom: '25px' }}>
-              <Grid item xs={4.7}>
+              <Grid size={4.7}>
                 <TextField
                   variant="outlined"
                   value={commentator.name}
@@ -98,7 +98,7 @@ export const App = () => {
                   fullWidth
                 />
               </Grid>
-              <Grid item xs={3}>
+              <Grid size={3}>
                 <FormControl fullWidth>
                   <InputLabel id={`pronouns-select-label-${index}`}>Zaimki</InputLabel>
                   <Select
@@ -117,7 +117,7 @@ export const App = () => {
                   </Select>
                 </FormControl>
               </Grid>
-              <Grid item xs={3}>
+              <Grid size={3}>
                 <FormControl fullWidth>
                   <InputLabel id={`channel-select-label-${index}`}>Kanał</InputLabel>
                   <Select
@@ -144,7 +144,7 @@ export const App = () => {
                   </Select>
                 </FormControl>
               </Grid>
-              <Grid item xs={1}>
+              <Grid size={1}>
                 <Tooltip title="Usuń komentatora">
                   <Fab
                     color="primary"

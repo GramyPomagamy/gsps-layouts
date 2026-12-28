@@ -57,7 +57,7 @@ export const CropperSettings = ({ index, cropper }: CropperProps) => {
   }, [cropper]);
 
   return (
-    <Stack spacing={2} marginTop={1}>
+    <Stack spacing={2} sx={{ marginTop: 1 }}>
       <Divider />
       <TextField
         value={cropperName}

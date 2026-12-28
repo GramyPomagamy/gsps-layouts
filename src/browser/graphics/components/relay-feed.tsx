@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef, type JSX } from 'react';
 import { RunDataActiveRun } from 'speedcontrol/src/types/schemas';
 import { RunDataPlayer, RunDataTeam } from 'speedcontrol/src/types';
 import Nameplate from './nameplate';
