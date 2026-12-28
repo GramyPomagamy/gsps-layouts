@@ -48,7 +48,7 @@
     "dayjs": "^1.11.8",
     "deep-equal": "^2.2.1",
     "events": "^3.3.0",
-    "express": "^4.22.3",
+    "express": "^5.3.0",
     "gsap": "^3.12.1",
     "humanize-duration": "^3.28.0",
     "klona": "^2.0.6",
