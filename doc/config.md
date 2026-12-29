@@ -3,12 +3,12 @@ Required\* values are marked with an asterisk.
 
 Some premade `gsps-layouts.json` files can be found in VaultWarden. The file is meant to be placed in `cfg/` folder.
 
-- **donationSocket**\* - description placeholder
+- **donationSocket**\* - an endpoint which *most likely* allows showing the total sum of donations
 	- **enabled**\*
 	- **url**
-- **milestones**\* - description placeholder
+- **milestones**\* - information regarding milestone display for donation reader
 	- **enabled**\*
-	- **url**
+	- **url** - the endpoint to pull the milestone information from
 - **tracker**\* - login information for the private areas of the tracker API
 	- **enabled**\*
 	- **username**
@@ -28,7 +28,7 @@ Some premade `gsps-layouts.json` files can be found in VaultWarden. The file is 
 	- **enabled**\*
 	- **address** - from WebSocket Connect Info
 	- **password** - specify if configured in WebSocket
-	- **stingerActionDelay** - description placeholder
+	- **stingerActionDelay** - the delay for actions to wait after the GSPS stinger is shown (used for example to delay starting videos between runs)
 	- **scenes** - the displayed OBS scenes for... 
 		- **intermission**\* - the intermission between runs
 		- **video**\* - the video between runs
@@ -36,27 +36,27 @@ Some premade `gsps-layouts.json` files can be found in VaultWarden. The file is 
 		- **countdown**\* - for countdown before showcases
 	- **sources** - the auxiliary OBS scenes for...
 		- **intermissionVideo**\* - the source of the video playback for the intermission
-		- **hostAudio**\* - host audio source (?)
+		- **hostAudio**\* - host audio source
 	- **croppers** - information about event monitor signal croppers
 		- **url**\*
 		- **name**\*
 		- **sceneName**\*
 		- **sourceName**\*
-	- **timestamps** - description placeholder
+	- **timestamps** - this *might* be a leftover from before the highlighter section was added
 		- **enabled**\*
 - **foobar**\* - information needed for communication with foobar2000
 	- **enabled**\*
 	- **address**
 	- **musicKeyword** - the suffix for OBS scenes to recognize that background music should be played
-- **mixer**\* - description placeholder
+- **mixer**\* - IP and port of the sound mixer used in offline events
 	- **enabled**\*
     - **address**
     - **port**
-- **footpedal**\* - for donation reader (?)
+- **footpedal**\* - for donation reader
 	- **enabled**\*
-- **genericReplicant**\* - description placeholder
+- **genericReplicant**\* - an endpoint that can receive any payloads from a third-party service. Currently used primarily for Skyrim streams.
 	- **enabled**\*
-- **twitchExt**\* - description placeholder
+- **twitchExt**\* - Twitch integration to allow stream info controls
 	- **enabled**\*
     - **token**
 - **sd**\* - Stream Deck related settings
